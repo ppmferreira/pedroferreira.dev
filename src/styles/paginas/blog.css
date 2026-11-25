@@ -1,0 +1,25 @@
+/* Blog: lista de textos e leitura. */
+.vazio{padding-block:64px;text-align:center;color:var(--mute)}
+.rascunho{display:inline-block;margin-left:10px;padding:2px 8px;border:1px dashed var(--acc);color:var(--acc);font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
+.posts{list-style:none;padding:24px 0 56px}
+.posts li{border-top:1px solid var(--line)}
+.posts li:first-child{border-top:0}
+.posts a{display:block;padding:28px 12px;margin-inline:-12px;text-decoration:none;transition:background .15s}
+.posts a:hover{background:rgba(255,106,19,.08)}
+.posts time{font:500 12px/1.4 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.posts h2{margin-top:8px;font:700 26px/1.25 var(--sans);letter-spacing:-.02em}
+.posts p{margin-top:8px;color:var(--mute);max-width:62ch}
+.posts .tags{display:flex}
+.texto{max-width:68ch;margin-inline:auto;padding-top:48px;color:#2e2e2e;font-size:18px;line-height:1.75}
+.texto>*+*{margin-top:1.1em}
+.texto h2{margin-top:2em;font:700 27px/1.25 var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.texto h3{margin-top:1.6em;font:700 21px/1.3 var(--sans);color:var(--ink)}
+.texto ul,.texto ol{padding-left:1.4em}
+.texto li::marker{color:var(--acc)}
+.texto a{color:var(--acc);text-underline-offset:3px}
+.texto blockquote{padding-left:18px;border-left:3px solid var(--or);color:var(--mute);font:italic 400 19px/1.7 var(--serif)}
+.texto code{padding:2px 6px;background:#f1f1f1;font:400 .85em var(--mono)}
+.texto pre{overflow:auto;padding:18px 20px;background:#0f0f0f;color:#eee}
+.texto pre code{padding:0;background:none}
+.texto img{height:auto}
+.voltar{max-width:68ch;margin-inline:auto;padding-block:48px 64px;font-size:18px}

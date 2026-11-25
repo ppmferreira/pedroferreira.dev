@@ -1,0 +1,11 @@
+/* Botões e ícones. */
+.btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);border-radius:2px;font:600 14px/1 var(--sans);text-decoration:none;cursor:pointer;transition:border-color .15s,background .15s,color .15s}
+.btn:hover{border-color:var(--acc);color:var(--acc)}
+.btn.primary{background:var(--or);border-color:var(--or);color:#0a0a0a}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--band-bg)}
+.btn svg,.icon svg{width:16px;height:16px;flex:none}
+.icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink);border-radius:2px;transition:border-color .15s,color .15s}
+.icon:hover{border-color:var(--acc);color:var(--acc)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.accent .btn{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
+.accent .btn:hover{background:#fff;border-color:#fff;color:#0a0a0a}

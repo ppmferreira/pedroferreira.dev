@@ -1,0 +1,18 @@
+[
+  {
+    "titulo": "Filme de exemplo A",
+    "ano": 2020,
+    "direcao": "Nome de quem dirigiu",
+    "generos": ["Drama"],
+    "nota": 4,
+    "comentario": "Troque por um comentário seu.",
+    "rascunho": true
+  },
+  {
+    "titulo": "Filme de exemplo B",
+    "ano": 1999,
+    "generos": ["Ficção científica", "Ação"],
+    "nota": 5,
+    "rascunho": true
+  }
+]

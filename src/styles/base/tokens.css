@@ -1,0 +1,7 @@
+/* Cores e fontes: mude aqui para trocar o visual do site inteiro. */
+:root{
+  --black:#0a0a0a;--white:#ffffff;--or:#FF6A13;--or-ink:#C2410C;
+  --sans:var(--font-sans),system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:var(--font-serif),Georgia,serif;
+  --mono:var(--font-mono),ui-monospace,Consolas,monospace;
+}

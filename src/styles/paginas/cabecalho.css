@@ -1,0 +1,8 @@
+/* Cabeçalho das páginas internas. */
+.pagehead{position:relative;padding:56px 24px 52px;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(255,106,19,.22),transparent 65%)}
+.pagehead::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:30px 30px;-webkit-mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 15%,transparent 78%);pointer-events:none}
+.pagehead>*{position:relative;z-index:1}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.eyebrow::before,.eyebrow::after{content:"";width:30px;height:1px;background:rgba(255,106,19,.5)}
+.pagehead h1{margin:14px 0 14px;font:italic 700 clamp(30px,4.4vw,38px)/1.2 var(--serif);letter-spacing:0}
+.pagehead p{max-width:34em;margin-inline:auto;color:#b5b5b5;font-size:17px}
