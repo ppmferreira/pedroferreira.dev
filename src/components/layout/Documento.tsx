@@ -1,7 +1,8 @@
-import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, JetBrains_Mono, Merriweather } from 'next/font/google';
-import Menu from '@/components/layout/Menu';
-import Rodape from '@/components/layout/Rodape';
+import Menu from './Menu';
+import ProvedorIdioma from './ProvedorIdioma';
+import Rodape from './Rodape';
+import { Idioma, LOCALE } from '@/lib/i18n';
 
 // a ordem das importações é a ordem de aplicação dos estilos
 import '@/styles/base/tokens.css';
@@ -27,21 +28,16 @@ const sans = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-sans' }
 const serif = Merriweather({ subsets: ['latin'], style: ['italic'], weight: ['400', '700'], variable: '--font-serif' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://pedroferreira.dev'),
-  title: { default: 'Pedro Ferreira', template: '%s | Pedro Ferreira' },
-  description: 'Farmacêutico que usa dados, BI e inteligência artificial para transformar informação em decisão.',
-};
-
-export const viewport: Viewport = { themeColor: '#0a0a0a' };
-
-export default function LayoutRaiz({ children }: { children: React.ReactNode }) {
+/** Estrutura comum a todas as páginas; cada idioma tem um layout que usa este componente. */
+export default function Documento({ idioma, children }: { idioma: Idioma; children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${serif.variable} ${mono.variable}`} data-scroll-behavior="smooth">
+    <html lang={LOCALE[idioma]} className={`${sans.variable} ${serif.variable} ${mono.variable}`} data-scroll-behavior="smooth">
       <body>
-        <Menu />
-        <main>{children}</main>
-        <Rodape />
+        <ProvedorIdioma idioma={idioma}>
+          <Menu />
+          <main>{children}</main>
+          <Rodape />
+        </ProvedorIdioma>
       </body>
     </html>
   );

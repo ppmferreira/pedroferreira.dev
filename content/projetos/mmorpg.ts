@@ -1,6 +1,172 @@
+import type { Traduzido } from '@/lib/i18n';
 import type { Projeto } from '@/lib/tipos';
 
-const mmorpg: Projeto = {
+const en: Projeto = {
+  "id": "mmorpg",
+  "titulo": "Online MMORPG",
+  "categoria": "Online store · Launcher · Infrastructure",
+  "periodo": "Jan 2026 – Jul 2026",
+  "janela": {
+    "arquivo": "mmorpg-online",
+    "destaque": "~R$150K",
+    "legenda": "processed in payments"
+  },
+  "tags": [
+    "React",
+    "TypeScript",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "Stripe",
+    "Mercado Pago",
+    "C#",
+    "Linux"
+  ],
+  "resumo": "Online store, admin panel, a launcher for players and tools for the team. The system processed about R$150K (Brazilian reais) in payments and is where I learned the most about the architecture of online systems.",
+  "numeros": [
+    [
+      "R$150K",
+      "processed in payments"
+    ],
+    [
+      "100+",
+      "API endpoints"
+    ],
+    [
+      "2",
+      "payment providers integrated"
+    ]
+  ],
+  "destaques": [
+    [
+      "Payments",
+      "Stripe and Mercado Pago, with verified webhook signatures, idempotent crediting so nothing is delivered twice, and automatic blocking on chargebacks."
+    ],
+    [
+      "Security",
+      "JWT, bcrypt password hashing, rate limiting, CSRF protection, captcha and headers such as CSP and HSTS."
+    ],
+    [
+      "Backend",
+      "FastAPI service with more than 100 endpoints and asynchronous PostgreSQL access."
+    ],
+    [
+      "C# launcher",
+      "Parallel downloads that resume where they stopped, SHA256 comparison against the server and a check before launching the game to block tampered files."
+    ],
+    [
+      "Internal tools",
+      "A visual editor in Python (PySide6) for the game data files, with a backup on every save, and a C# update publisher that uploads over SSH and keeps an audit log."
+    ],
+    [
+      "Infrastructure",
+      "KVM 8 VPS with 32 GB of RAM at Hostinger; I handle package updates, deployment and maintenance."
+    ]
+  ],
+  "arquitetura": {
+    "trilhas": [
+      {
+        "nome": "Store and payments",
+        "etapas": [
+          [
+            [
+              "Website",
+              "React and TypeScript",
+              "Online store, player portal and admin panel."
+            ]
+          ],
+          [
+            [
+              "API",
+              "FastAPI",
+              "More than 100 endpoints, organized into routes, business rules and repositories, with JWT authentication and rate limiting."
+            ]
+          ],
+          [
+            [
+              "PostgreSQL",
+              "data",
+              "The system database, accessed asynchronously."
+            ],
+            [
+              "Stripe and Mercado Pago",
+              "checkout and webhooks",
+              "Signature-verified webhooks, idempotent crediting and blocking on chargebacks."
+            ]
+          ]
+        ]
+      },
+      {
+        "nome": "Game updates",
+        "etapas": [
+          [
+            [
+              "Data editor",
+              "Python and PySide6",
+              "Edits the game data files and makes a backup on every save."
+            ]
+          ],
+          [
+            [
+              "Publisher",
+              "C#, upload over SSH",
+              "Sends updates to the server and records an audit log."
+            ]
+          ],
+          [
+            [
+              "Update server",
+              "SHA256 manifest",
+              "Hosts the files and a manifest with the SHA256 of each one."
+            ]
+          ],
+          [
+            [
+              "Launcher",
+              "C# and WPF",
+              "Downloads what changed in parallel, resumes interrupted downloads and verifies the files before launching the game."
+            ]
+          ]
+        ]
+      }
+    ],
+    "notas": [
+      [
+        "Hosting",
+        "VPS at Hostinger, maintained by me."
+      ]
+    ]
+  },
+  "pastas": {
+    "nota": "Simplified structure with adapted names. The code is private.",
+    "arvore": [
+      "platform/",
+      "├── site/src/",
+      "│   ├── pages/ # admin, player, portal",
+      "│   ├── components/",
+      "│   ├── context/ # session and cart",
+      "│   └── services/ # API calls",
+      "├── api/app/",
+      "│   ├── api/ # HTTP routes",
+      "│   ├── core/ # business rules",
+      "│   ├── repositories/ # database access",
+      "│   ├── middleware/",
+      "│   ├── security/",
+      "│   └── schemas/",
+      "├── launcher/ # C#",
+      "│   ├── Views/",
+      "│   ├── Services/",
+      "│   └── Models/",
+      "├── publisher/ # C#",
+      "└── data-editor/ # Python",
+      "    ├── core/",
+      "    ├── ui/",
+      "    └── tests/"
+    ]
+  }
+};
+
+const pt: Projeto = {
   "id": "mmorpg",
   "titulo": "MMORPG Online",
   "categoria": "Loja virtual · Launcher · Infraestrutura",
@@ -164,5 +330,7 @@ const mmorpg: Projeto = {
     ]
   }
 };
+
+const mmorpg: Traduzido<Projeto> = { en, pt };
 
 export default mmorpg;

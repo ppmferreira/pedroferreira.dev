@@ -1,10 +1,14 @@
+'use client';
+
 import Faixa from '../layout/Faixa';
+import { useIdioma } from '../layout/ProvedorIdioma';
 import { GitHub } from '../ui/Icones';
 import type { Projeto } from '@/lib/tipos';
 
 type Props = { projeto: Projeto; indice: number; aoAbrir: () => void };
 
 export default function CardProjeto({ projeto: p, indice, aoAbrir }: Props) {
+  const { t } = useIdioma();
   return (
     <Faixa tema={indice % 2 ? 'dark' : 'light'} indice={indice + 1}>
       <div className="wrap">
@@ -21,11 +25,11 @@ export default function CardProjeto({ projeto: p, indice, aoAbrir }: Props) {
             <p className="desc">{p.resumo}</p>
             <div className="actions">
               <button className="btn primary" type="button" aria-haspopup="dialog" onClick={aoAbrir}>
-                Ver detalhes<span className="sr"> de {p.titulo}</span>
+                {t.projetos.verDetalhes}<span className="sr">{t.projetos.de}{p.titulo}</span>
               </button>
               {p.github && (
                 <a className="btn" href={p.github} target="_blank" rel="noopener">
-                  <GitHub />Código no GitHub<span className="sr"> (abre em nova aba)</span>
+                  <GitHub />{t.projetos.codigo}<span className="sr">{t.projetos.novaAba}</span>
                 </a>
               )}
             </div>

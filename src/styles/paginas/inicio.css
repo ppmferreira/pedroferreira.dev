@@ -14,6 +14,8 @@
 
 .badge{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #2a2a2a;background:#111;font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a8a8a8}
 .badge i{width:8px;height:8px;background:var(--or)}
+a.badge{text-decoration:none;transition:color .15s,border-color .15s}
+a.badge:hover{color:#fff;border-color:var(--or)}
 h1{margin:22px 0 10px;font:700 clamp(40px,5.4vw,54px)/1.05 var(--sans);letter-spacing:-.025em;color:#fff}
 .role{font:500 13px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:#a8a8a8}
 .role b{color:var(--or);font-weight:500}.role i{font-style:normal;color:#737373;margin:0 8px}

@@ -10,7 +10,7 @@ Este arquivo é um **modelo**. Copie, renomeie e escreva o seu texto. O nome do 
 
 ## Como publicar
 
-1. Crie um arquivo `.md` nesta pasta.
+1. Crie um arquivo `.md` em `content/blog/en/` (inglês) e outro com o mesmo nome em `content/blog/pt/` (português).
 2. Preencha o cabeçalho entre as linhas `---`.
 3. Troque `rascunho: true` por `rascunho: false` quando quiser publicar.
 

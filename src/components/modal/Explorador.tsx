@@ -1,6 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
+import { useIdioma } from '../layout/ProvedorIdioma';
 import { Arquivo, Pasta } from '../ui/Icones';
 import { lerArvore, No } from '@/lib/arvore';
 
@@ -35,6 +36,7 @@ function Itens({ nos, nivel, tudo }: { nos: No[]; nivel: number; tudo: boolean |
 }
 
 export default function Explorador({ pastas }: { pastas: { nota?: string; arvore: string[] } }) {
+  const { t } = useIdioma();
   const nos = useMemo(() => lerArvore(pastas.arvore), [pastas]);
   // "versao" recria a árvore, para os botões valerem mesmo depois de cliques manuais
   const [estado, setEstado] = useState<{ tudo: boolean | null; versao: number }>({ tudo: null, versao: 0 });
@@ -45,8 +47,8 @@ export default function Explorador({ pastas }: { pastas: { nota?: string; arvore
       {pastas.nota && <p className="note">{pastas.nota}</p>}
       <div className="explorer">
         <div className="bar">
-          <button type="button" onClick={() => aplicar(true)}>Expandir tudo</button>
-          <button type="button" onClick={() => aplicar(false)}>Recolher tudo</button>
+          <button type="button" onClick={() => aplicar(true)}>{t.modal.expandir}</button>
+          <button type="button" onClick={() => aplicar(false)}>{t.modal.recolher}</button>
         </div>
         <Itens key={estado.versao} nos={nos} nivel={0} tudo={estado.tudo} />
       </div>

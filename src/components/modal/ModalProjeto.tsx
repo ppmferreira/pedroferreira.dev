@@ -1,17 +1,20 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useIdioma } from '../layout/ProvedorIdioma';
 import { Fechar, GitHub } from '../ui/Icones';
 import Arquitetura from './Arquitetura';
 import Explorador from './Explorador';
 import VisaoGeral from './VisaoGeral';
 import type { Projeto } from '@/lib/tipos';
 
-/** Para criar uma aba nova, acrescente um item aqui. */
-const ABAS = [
-  { id: 'visao', nome: 'Visão geral', montar: (p: Projeto) => <VisaoGeral projeto={p} /> },
-  { id: 'arquitetura', nome: 'Arquitetura', montar: (p: Projeto) => p.arquitetura && <Arquitetura arquitetura={p.arquitetura} /> },
-  { id: 'pastas', nome: 'Pastas', montar: (p: Projeto) => p.pastas && <Explorador pastas={p.pastas} /> },
+type IdAba = 'visao' | 'arquitetura' | 'pastas';
+
+/** Para criar uma aba nova, acrescente um item aqui e o nome em src/lib/textos.ts. */
+const ABAS: { id: IdAba; montar: (p: Projeto) => React.ReactNode }[] = [
+  { id: 'visao', montar: (p: Projeto) => <VisaoGeral projeto={p} /> },
+  { id: 'arquitetura', montar: (p: Projeto) => p.arquitetura && <Arquitetura arquitetura={p.arquitetura} /> },
+  { id: 'pastas', montar: (p: Projeto) => p.pastas && <Explorador pastas={p.pastas} /> },
 ];
 
 type Props = {
@@ -22,6 +25,7 @@ type Props = {
 };
 
 function Conteudo({ projetos, indice, aoTrocar, aoFechar }: Omit<Props, 'aberto'> & { indice: number }) {
+  const { t } = useIdioma();
   const p = projetos[indice];
   const abas = ABAS.filter((a) => a.id === 'visao' || (a.id === 'arquitetura' ? p.arquitetura : p.pastas));
   const [aba, setAba] = useState(0);
@@ -56,7 +60,7 @@ function Conteudo({ projetos, indice, aoTrocar, aoFechar }: Omit<Props, 'aberto'
       setCopiado(true);
       setTimeout(() => setCopiado(false), 2000);
     } catch {
-      window.prompt('Copie o link:', window.location.href);
+      window.prompt(t.modal.copieManual, window.location.href);
     }
   }
 
@@ -68,28 +72,28 @@ function Conteudo({ projetos, indice, aoTrocar, aoFechar }: Omit<Props, 'aberto'
           <p className="kind">{p.categoria}</p>
           {p.periodo && <p className="period">{p.periodo}</p>}
         </div>
-        <div className="mtabs" role="tablist" aria-label="Detalhes do projeto" onKeyDown={teclas}>
+        <div className="mtabs" role="tablist" aria-label={t.modal.abas} onKeyDown={teclas}>
           {abas.map((a, i) => (
             <button
               key={a.id} type="button" role="tab" id={`aba-${a.id}`} aria-controls="painel"
               aria-selected={a.id === atual.id} tabIndex={a.id === atual.id ? 0 : -1}
               ref={(el) => { botoes.current[i] = el; }} onClick={() => setAba(i)}
             >
-              {a.nome}
+              {t.modal[a.id]}
             </button>
           ))}
         </div>
         <div className="mtags">{p.tags.map((t) => <span className="chip" key={t}>{t}</span>)}</div>
         <div className="mlinks">
-          {p.github && <a className="btn primary" href={p.github} target="_blank" rel="noopener"><GitHub />Ver no GitHub</a>}
-          <button className="btn" type="button" onClick={copiarLink}>{copiado ? 'Link copiado' : 'Copiar link do projeto'}</button>
+          {p.github && <a className="btn primary" href={p.github} target="_blank" rel="noopener"><GitHub />{t.modal.verGitHub}</a>}
+          <button className="btn" type="button" onClick={copiarLink}>{copiado ? t.modal.copiado : t.modal.copiar}</button>
         </div>
       </aside>
 
       <div className="mmain">
         <div className="mbar">
-          <h3>{atual.nome}</h3>
-          <button className="icon" type="button" aria-label="Fechar" onClick={aoFechar}><Fechar /></button>
+          <h3>{t.modal[atual.id]}</h3>
+          <button className="icon" type="button" aria-label={t.modal.fechar} onClick={aoFechar}><Fechar /></button>
         </div>
         <div className="mbody" ref={corpo}>
           <div role="tabpanel" id="painel" aria-labelledby={`aba-${atual.id}`} key={`${p.id}-${atual.id}`}>
@@ -97,11 +101,11 @@ function Conteudo({ projetos, indice, aoTrocar, aoFechar }: Omit<Props, 'aberto'
           </div>
         </div>
         <div className="mfoot">
-          <button className="btn" type="button" aria-label={`Projeto anterior: ${vizinho(-1).titulo}`} onClick={() => aoTrocar(vizinho(-1).id)}>
+          <button className="btn" type="button" aria-label={`${t.modal.anterior}: ${vizinho(-1).titulo}`} onClick={() => aoTrocar(vizinho(-1).id)}>
             <span>‹ {vizinho(-1).titulo}</span>
           </button>
-          <span className="count">{indice + 1} de {projetos.length}</span>
-          <button className="btn" type="button" aria-label={`Próximo projeto: ${vizinho(1).titulo}`} onClick={() => aoTrocar(vizinho(1).id)}>
+          <span className="count">{t.modal.contagem(indice + 1, projetos.length)}</span>
+          <button className="btn" type="button" aria-label={`${t.modal.proximo}: ${vizinho(1).titulo}`} onClick={() => aoTrocar(vizinho(1).id)}>
             <span>{vizinho(1).titulo} ›</span>
           </button>
         </div>

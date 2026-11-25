@@ -1,3 +1,5 @@
+import type { Idioma, Traduzido } from './i18n';
+
 /** Um bloco do diagrama de arquitetura: [nome, informação curta, explicação]. */
 export type Bloco = [nome: string, info: string, detalhe: string];
 
@@ -22,6 +24,13 @@ export type Projeto = {
   pastas?: { nota?: string; arvore: string[] };
 };
 
+/** No filmes.json, um texto pode ser único ou ter uma versão por idioma: { "en": "...", "pt": "..." } */
+export type FilmeBruto = Omit<Filme, 'titulo' | 'generos' | 'comentario'> & {
+  titulo: string | Traduzido<string>;
+  generos: string[] | Traduzido<string[]>;
+  comentario?: string | Traduzido<string>;
+};
+
 export type Filme = {
   titulo: string;
   ano: number;
@@ -41,5 +50,7 @@ export type Post = {
   resumo: string;
   tags: string[];
   rascunho: boolean;
+  /** idioma em que o texto foi escrito */
+  idioma: Idioma;
   html: string;
 };

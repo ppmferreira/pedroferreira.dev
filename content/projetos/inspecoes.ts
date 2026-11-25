@@ -1,6 +1,64 @@
+import type { Traduzido } from '@/lib/i18n';
 import type { Projeto } from '@/lib/tipos';
 
-const inspecoes: Projeto = {
+const en: Projeto = {
+  "id": "inspecoes",
+  "titulo": "Health inspection analysis",
+  "categoria": "Regulatory · Data",
+  "janela": {
+    "arquivo": "inspecoes-sanitarias",
+    "destaque": "Python + AI",
+    "legenda": "compliant · pending · improve"
+  },
+  "tags": [
+    "Python",
+    "Pandas",
+    "AI"
+  ],
+  "resumo": "Python and AI that structure health surveillance inspection reports and point out what is compliant, what is pending and where there is room to improve.",
+  "sobre": "Python and AI that structure health surveillance inspection reports and point out what is compliant, what is pending and where there is room to improve.",
+  "arquitetura": {
+    "trilhas": [
+      {
+        "etapas": [
+          [
+            [
+              "Inspection report",
+              "health surveillance",
+              "The input document for the analysis."
+            ]
+          ],
+          [
+            [
+              "Python + AI",
+              "organize the information",
+              "They structure the content of the report."
+            ]
+          ],
+          [
+            [
+              "Compliant",
+              "what meets the rules",
+              "Report items that are in order."
+            ],
+            [
+              "Pending",
+              "what is missing",
+              "Items that still need to be resolved."
+            ],
+            [
+              "Improve",
+              "opportunities",
+              "Points where there is room to improve."
+            ]
+          ]
+        ]
+      }
+    ]
+  }
+};
+
+const pt: Projeto = {
   "id": "inspecoes",
   "titulo": "Análise de inspeções sanitárias",
   "categoria": "Regulatório · Dados",
@@ -56,5 +114,7 @@ const inspecoes: Projeto = {
     ]
   }
 };
+
+const inspecoes: Traduzido<Projeto> = { en, pt };
 
 export default inspecoes;

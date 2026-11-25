@@ -1,6 +1,141 @@
+import type { Traduzido } from '@/lib/i18n';
 import type { Projeto } from '@/lib/tipos';
 
-const cortesStudio: Projeto = {
+const en: Projeto = {
+  "id": "cortes",
+  "titulo": "Cortes Studio",
+  "categoria": "AI · Automation",
+  "janela": {
+    "arquivo": "cortes-studio",
+    "destaque": "Cortes Studio",
+    "legenda": "long videos into clips"
+  },
+  "tags": [
+    "AI",
+    "Automation"
+  ],
+  "resumo": "A tool that uses AI to cut long videos into clips automatically.",
+  "github": "https://github.com/ppmferreira/cortes-studio",
+  "numeros": [
+    [
+      "13",
+      "ready-made templates"
+    ],
+    [
+      "6",
+      "virality criteria"
+    ],
+    [
+      "2",
+      "formats: 9:16 and 16:9"
+    ]
+  ],
+  "sobre": "A local dashboard that turns podcast episodes into vertical clips, long videos and thumbnails ready to post.",
+  "destaques": [
+    [
+      "Transcription",
+      "Whisper on the GPU, with a timestamp for every word."
+    ],
+    [
+      "Clip selection",
+      "Claude suggests the segments and explains why."
+    ],
+    [
+      "Virality score",
+      "From 0 to 10, across six criteria."
+    ],
+    [
+      "Editing and output",
+      "Visual editor and videos with captions and logo."
+    ],
+    [
+      "Learning",
+      "Real results guide the next choices."
+    ]
+  ],
+  "arquitetura": {
+    "trilhas": [
+      {
+        "etapas": [
+          [
+            [
+              "React dashboard",
+              "runs in the browser",
+              "Interface to upload episodes, review and edit the clips."
+            ]
+          ],
+          [
+            [
+              "servidor.py",
+              "FastAPI, local machine only",
+              "Local API that runs one job at a time."
+            ]
+          ],
+          [
+            [
+              "cortes.py",
+              "standalone pipeline",
+              "Does the processing and also runs without the server."
+            ]
+          ],
+          [
+            [
+              "faster-whisper",
+              "transcription",
+              "Transcribes on the GPU with a timestamp for every word."
+            ],
+            [
+              "Claude",
+              "clips and analysis",
+              "Picks the clips and gives the virality score."
+            ]
+          ],
+          [
+            [
+              "ffmpeg",
+              "video and captions",
+              "Cuts, adjusts speed and applies captions and logo."
+            ],
+            [
+              "yt-dlp",
+              "imports from a link",
+              "Downloads episodes from a link."
+            ]
+          ]
+        ]
+      }
+    ],
+    "notas": [
+      [
+        "One job at a time",
+        "The GPU and the AI account are single resources."
+      ],
+      [
+        "State in files",
+        "No database; restarting does not erase what was saved."
+      ]
+    ]
+  },
+  "pastas": {
+    "arvore": [
+      "cortes-studio/",
+      "├── servidor.py # API and queue",
+      "├── cortes.py # pipeline",
+      "├── frontend/src/",
+      "│   ├── pages/ # dashboard and editor",
+      "│   ├── components/",
+      "│   ├── ui/",
+      "│   ├── lib/",
+      "│   └── styles/",
+      "├── docs/ # architecture and API",
+      "├── instalar.bat",
+      "├── iniciar.bat",
+      "└── requirements.txt"
+    ]
+  }
+};
+
+const pt: Projeto = {
   "id": "cortes",
   "titulo": "Cortes Studio",
   "categoria": "IA · Automação",
@@ -133,5 +268,7 @@ const cortesStudio: Projeto = {
     ]
   }
 };
+
+const cortesStudio: Traduzido<Projeto> = { en, pt };
 
 export default cortesStudio;

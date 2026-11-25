@@ -1,6 +1,137 @@
+import type { Traduzido } from '@/lib/i18n';
 import type { Projeto } from '@/lib/tipos';
 
-const egfr: Projeto = {
+const en: Projeto = {
+  "id": "egfr",
+  "titulo": "EGFR Docking Validation",
+  "categoria": "Bioinformatics",
+  "janela": {
+    "arquivo": "egfr-docking-validation",
+    "destaque": "EGFR",
+    "legenda": "molecular docking"
+  },
+  "tags": [
+    "Python",
+    "Molecular docking"
+  ],
+  "resumo": "Molecular docking validation for the EGFR receptor, combining computational pharmacy and programming.",
+  "github": "https://github.com/ppmferreira/egfr-docking-validation",
+  "numeros": [
+    [
+      "10/11",
+      "correct poses with AutoDock Vina"
+    ],
+    [
+      "8/11",
+      "correct poses with DiffDock"
+    ],
+    [
+      "2.0 Å",
+      "maximum accepted RMSD"
+    ]
+  ],
+  "sobre": "Retrospective virtual screening of EGFR inhibitors using public data. The question: can a transparent filtering and docking workflow prioritize inhibitors already characterized in the lab, and what are its limits?",
+  "destaques": [
+    [
+      "Redocking",
+      "11 complexes from 2022 onwards. AutoDock Vina, given the binding site: 10 correct. DiffDock, blind: 8 correct."
+    ],
+    [
+      "Criterion",
+      "A pose counts as correct when its RMSD to the crystal ligand is at most 2.0 Å."
+    ],
+    [
+      "Limits",
+      "This is not drug discovery, and the ranking stage is not finished yet."
+    ]
+  ],
+  "arquitetura": {
+    "trilhas": [
+      {
+        "etapas": [
+          [
+            [
+              "RCSB PDB 1M17",
+              "target structure",
+              "EGFR kinase domain crystallized with erlotinib, at 2.60 Å."
+            ],
+            [
+              "ChEMBL",
+              "measured activities",
+              "IC50 measurements in nM for target CHEMBL203."
+            ]
+          ],
+          [
+            [
+              "Curation",
+              "descriptors with RDKit",
+              "Computes descriptors and summarizes repeated measurements by their median."
+            ]
+          ],
+          [
+            [
+              "3D conformers",
+              "ligand preparation",
+              "Generates ligand conformers for docking."
+            ]
+          ],
+          [
+            [
+              "AutoDock Vina",
+              "site-directed docking",
+              "Given the binding site, it got 10 of 11 poses right."
+            ],
+            [
+              "DiffDock",
+              "blind docking",
+              "Without the binding site, it got 8 of 11 poses right."
+            ]
+          ],
+          [
+            [
+              "Results",
+              "tables and figures",
+              "Redocking tables and figures from the study."
+            ]
+          ],
+          [
+            [
+              "Web dashboard",
+              "FastAPI and React",
+              "Interface to explore the results."
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "pastas": {
+    "arvore": [
+      "egfr-docking-validation/",
+      "├── scripts/ # numbered pipeline",
+      "│   ├── 01_target.py",
+      "│   ├── 02_chembl.py",
+      "│   ├── 03_ligands.py",
+      "│   └── 04_docking.py",
+      "├── data/ # curated compounds",
+      "├── results/ # redocking and scores",
+      "├── figures/ # charts",
+      "├── dashboard/",
+      "│   ├── backend/app/ # FastAPI service",
+      "│   └── frontend/src/ # React",
+      "│       ├── domain/",
+      "│       ├── application/",
+      "│       ├── infrastructure/",
+      "│       └── presentation/",
+      "├── docs/ # method and limitations",
+      "├── tests/",
+      "├── REPORT.md",
+      "└── environment.yml"
+    ]
+  }
+};
+
+const pt: Projeto = {
   "id": "egfr",
   "titulo": "EGFR Docking Validation",
   "categoria": "Bioinformática",
@@ -129,5 +260,7 @@ const egfr: Projeto = {
     ]
   }
 };
+
+const egfr: Traduzido<Projeto> = { en, pt };
 
 export default egfr;

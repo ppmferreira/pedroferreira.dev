@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useIdioma } from '../layout/ProvedorIdioma';
 import { observarPonteiro, ponteiro, semMovimento } from '../fundo/motor/ponteiro';
 
 /** Foto com cantos marcados, inclinação 3D e reflexo que acompanham o cursor. */
 export default function FotoPerfil() {
+  const { t } = useIdioma();
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export default function FotoPerfil() {
 
   return (
     <figure className="photo" ref={ref}>
-      <img src="/img/perfil/pedro.jpg" alt="Pedro Ferreira sorrindo, sentado em um sofá" width={640} height={640} fetchPriority="high" />
+      <img src="/img/perfil/pedro.jpg" alt={t.foto} width={640} height={640} fetchPriority="high" />
       <i className="tl" /><i className="tr" /><i className="bl" /><i className="br" />
     </figure>
   );

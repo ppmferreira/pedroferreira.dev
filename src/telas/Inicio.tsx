@@ -1,11 +1,10 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Faixa from '@/components/layout/Faixa';
 import FotoPerfil from '@/components/ui/FotoPerfil';
 import { Email, GitHub, LinkedIn, Pasta } from '@/components/ui/Icones';
-import { experiencia, ferramentas, formacao } from '@content/perfil';
-
-export const metadata: Metadata = { title: { absolute: 'Início | Pedro Ferreira' } };
+import { caminho, Idioma } from '@/lib/i18n';
+import { textos } from '@/lib/textos';
+import { perfil } from '@content/perfil';
 
 function Lateral({ numero, titulo, legenda }: { numero: string; titulo: string; legenda: string }) {
   return (
@@ -17,7 +16,10 @@ function Lateral({ numero, titulo, legenda }: { numero: string; titulo: string; 
   );
 }
 
-export default function Inicio() {
+export default function Inicio({ idioma }: { idioma: Idioma }) {
+  const t = textos[idioma].inicio;
+  const { local, sobre, ferramentas, experiencia, formacao } = perfil[idioma];
+
   return (
     <>
       <Faixa tema="dark" indice={0} destaque>
@@ -26,26 +28,25 @@ export default function Inicio() {
             <div>
               <FotoPerfil />
               <ul className="index">
-                <li><a href="#ferramentas"><span className="n">01</span><i />Ferramentas</a></li>
-                <li><a href="#experiencia"><span className="n">02</span><i />Experiência</a></li>
-                <li><a href="#formacao"><span className="n">03</span><i />Formação</a></li>
+                <li><a href="#tools"><span className="n">01</span><i />{t.ferramentas}</a></li>
+                <li><a href="#experience"><span className="n">02</span><i />{t.experiencia}</a></li>
+                <li><a href="#education"><span className="n">03</span><i />{t.formacao}</a></li>
               </ul>
             </div>
 
             <div>
-              <p className="badge"><i />Aberto a novas oportunidades</p>
+              <Link className="badge" href={caminho(idioma, '/contact/')}><i />{t.selo}</Link>
               <h1>Pedro Ferreira</h1>
-              <p className="role"><b>Farmacêutico</b><i>/</i>Recife, PE</p>
+              <p className="role"><b>{t.cargo}</b><i>/</i>{local}</p>
 
               <div className="about">
-                <p>Sou farmacêutico formado pela <strong>UFRN</strong> e trabalho com <strong>dados, BI e IA aplicada</strong>. Uso análise de dados e inteligência de mercado para ajudar a indústria farmacêutica e a saúde a decidir melhor.</p>
-                <p>Hoje atuo em <strong>Assuntos Regulatórios e Garantia da Qualidade</strong> na Plantus, indústria de óleos, extratos e saneantes. Uso Python e IA para organizar informação sanitária e mostrar o que está pendente, o que está conforme e o que dá para melhorar.</p>
-                <p>Antes, liderei a área comercial da <strong>Cápsula Júnior</strong> e da <strong>RN Júnior</strong>: criei o processo comercial do zero, com projetos fechados triplicados, e passei de <strong>15 parcerias</strong> com cerca de <strong>20% de crescimento</strong> no faturamento anual. Em paralelo, sempre construí software, de um estudo de caso em <strong>saúde digital</strong> a ferramentas de automação com IA.</p>
+                {/* o HTML vem do seu próprio arquivo content/perfil.ts */}
+                {sobre.map((paragrafo) => <p key={paragrafo} dangerouslySetInnerHTML={{ __html: paragrafo }} />)}
               </div>
 
               <div className="actions">
-                <Link className="btn primary" href="/projetos/"><Pasta />Ver projetos</Link>
-                <Link className="btn" href="/contato/"><Email />Entrar em contato</Link>
+                <Link className="btn primary" href={caminho(idioma, '/projects/')}><Pasta />{t.verProjetos}</Link>
+                <Link className="btn" href={caminho(idioma, '/contact/')}><Email />{t.falar}</Link>
                 <a className="icon" href="https://www.linkedin.com/in/ppmferreira/" target="_blank" rel="noopener" aria-label="LinkedIn"><LinkedIn /></a>
                 <a className="icon" href="https://github.com/ppmferreira" target="_blank" rel="noopener" aria-label="GitHub"><GitHub /></a>
               </div>
@@ -56,8 +57,8 @@ export default function Inicio() {
 
       <Faixa tema="light" indice={1}>
         <div className="wrap">
-          <section className="sec" id="ferramentas">
-            <Lateral numero="01" titulo="Ferramentas" legenda="O que uso no dia a dia" />
+          <section className="sec" id="tools">
+            <Lateral numero="01" titulo={t.ferramentas} legenda={t.ferramentasLegenda} />
             <dl className="skills">
               {ferramentas.map((g) => (
                 <div className="row" key={g.grupo}>
@@ -72,8 +73,8 @@ export default function Inicio() {
 
       <Faixa tema="dark" indice={2}>
         <div className="wrap">
-          <section className="sec" id="experiencia">
-            <Lateral numero="02" titulo="Experiência" legenda={`${experiencia.length} funções desde 2022`} />
+          <section className="sec" id="experience">
+            <Lateral numero="02" titulo={t.experiencia} legenda={t.experienciaLegenda(experiencia.length)} />
             <ol className="tl">
               {experiencia.map((e, i) => (
                 <li className={i === 0 ? 'now' : undefined} key={e.cargo + e.periodo}>
@@ -90,8 +91,8 @@ export default function Inicio() {
 
       <Faixa tema="light" indice={3}>
         <div className="wrap">
-          <section className="sec" id="formacao">
-            <Lateral numero="03" titulo="Formação" legenda="Ensino superior" />
+          <section className="sec" id="education">
+            <Lateral numero="03" titulo={t.formacao} legenda={t.formacaoLegenda} />
             <ol className="tl">
               {formacao.map((f) => (
                 <li key={f.curso}>

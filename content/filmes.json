@@ -1,17 +1,17 @@
 [
   {
-    "titulo": "Filme de exemplo A",
+    "titulo": { "en": "Example movie A", "pt": "Filme de exemplo A" },
     "ano": 2020,
-    "direcao": "Nome de quem dirigiu",
-    "generos": ["Drama"],
+    "direcao": "Director name",
+    "generos": { "en": ["Drama"], "pt": ["Drama"] },
     "nota": 4,
-    "comentario": "Troque por um comentário seu.",
+    "comentario": { "en": "Replace this with your own comment.", "pt": "Troque por um comentário seu." },
     "rascunho": true
   },
   {
-    "titulo": "Filme de exemplo B",
+    "titulo": { "en": "Example movie B", "pt": "Filme de exemplo B" },
     "ano": 1999,
-    "generos": ["Ficção científica", "Ação"],
+    "generos": { "en": ["Science fiction", "Action"], "pt": ["Ficção científica", "Ação"] },
     "nota": 5,
     "rascunho": true
   }

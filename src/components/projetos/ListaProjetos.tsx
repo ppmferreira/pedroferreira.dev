@@ -5,9 +5,9 @@ import ModalProjeto from '../modal/ModalProjeto';
 import CardProjeto from './CardProjeto';
 import type { Projeto } from '@/lib/tipos';
 
-const PREFIXO = '#projeto-';
+const PREFIXO = '#project-';
 
-/** Lista os projetos e controla qual está aberto. Cada um tem link direto: /projetos/#projeto-<id> */
+/** Lista os projetos e controla qual está aberto. Cada um tem link direto: /projects/#project-<id> */
 export default function ListaProjetos({ projetos }: { projetos: Projeto[] }) {
   const [aberto, setAberto] = useState<string | null>(null);
 

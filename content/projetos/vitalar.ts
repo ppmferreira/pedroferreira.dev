@@ -1,6 +1,95 @@
+import type { Traduzido } from '@/lib/i18n';
 import type { Projeto } from '@/lib/tipos';
 
-const vitalar: Projeto = {
+const en: Projeto = {
+  "id": "vitalar",
+  "titulo": "VitalAr",
+  "categoria": "Digital health · Case study",
+  "janela": {
+    "arquivo": "vitalar",
+    "destaque": "Startup NE",
+    "legenda": "case study"
+  },
+  "tags": [
+    "Python",
+    "FastAPI",
+    "MongoDB",
+    "JWT",
+    "Digital health"
+  ],
+  "resumo": "Case study of a platform to monitor patients’ respiratory health. I built a web prototype that was never completed, and the project took part in Startup NE.",
+  "sobre": "Case study of a platform to monitor patients’ respiratory health. It was never completed and did not move forward as a product.",
+  "destaques": [
+    [
+      "Milestone",
+      "Took part in Startup NE."
+    ],
+    [
+      "Prototype",
+      "Landing page, login and sign-up screens, a dashboard and routes for patients and users."
+    ],
+    [
+      "Status",
+      "Incomplete study prototype."
+    ]
+  ],
+  "arquitetura": {
+    "trilhas": [
+      {
+        "etapas": [
+          [
+            [
+              "Web pages",
+              "HTML, JavaScript and Jinja2",
+              "Landing page, login, sign-up and dashboard."
+            ]
+          ],
+          [
+            [
+              "API",
+              "FastAPI, JWT authentication",
+              "Patient and user routes, with authentication."
+            ]
+          ],
+          [
+            [
+              "MongoDB",
+              "database",
+              "The database designed for the application."
+            ],
+            [
+              "Local JSON",
+              "development fallback",
+              "Simulates the database with files during development."
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "pastas": {
+    "arvore": [
+      "vital-air/",
+      "├── app/",
+      "│   ├── core/ # security and database",
+      "│   ├── models/ # patient, doctor, user",
+      "│   ├── routes/ # API routes",
+      "│   ├── schemas/",
+      "│   ├── services/",
+      "│   ├── repositories/",
+      "│   ├── use_cases/",
+      "│   ├── templates/ # HTML pages",
+      "│   ├── static/",
+      "│   └── main.py # FastAPI application",
+      "├── data/mongodb/ # local test data",
+      "├── tests/",
+      "├── docs/",
+      "└── requirements.txt"
+    ]
+  }
+};
+
+const pt: Projeto = {
   "id": "vitalar",
   "titulo": "VitalAr",
   "categoria": "Saúde digital · Estudo de caso",
@@ -87,5 +176,7 @@ const vitalar: Projeto = {
     ]
   }
 };
+
+const vitalar: Traduzido<Projeto> = { en, pt };
 
 export default vitalar;

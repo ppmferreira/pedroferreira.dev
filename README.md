@@ -21,18 +21,30 @@ npm run build
 O site pronto fica na pasta `out/`. Envie o **conteúdo** dela para a Hostinger, ou conecte o repositório à Vercel.
 Pare o `npm run dev` antes de compilar.
 
+## Idiomas
+
+O inglês é o principal e fica na raiz (`/`, `/projects/`). O português fica em `/pt/` (`/pt/`, `/pt/projects/`). O botão EN | PT no menu leva à mesma página no outro idioma.
+
+| O que mudar | Onde |
+| --- | --- |
+| Botões, títulos e avisos | `src/lib/textos.ts` |
+| Apresentação, experiência e formação | `content/perfil.ts` (blocos `en` e `pt`) |
+| Projetos | `content/projetos/` (blocos `en` e `pt` em cada arquivo) |
+| Blog | `content/blog/en/` e `content/blog/pt/`, com o mesmo nome de arquivo |
+| Filmes | `content/filmes.json` |
+
 ## Estrutura
 
 ```
 pedroferreira.dev/
 ├── content/                 Tudo o que você escreve
-│   ├── perfil.ts            Ferramentas, experiência e formação
+│   ├── perfil.ts            Apresentação, ferramentas, experiência e formação
 │   ├── projetos/            Um arquivo por projeto (a ordem fica em index.ts)
-│   ├── blog/                Um arquivo .md por texto
+│   ├── blog/                Um arquivo .md por texto, em en/ e pt/
 │   └── filmes.json          Catálogo de filmes
 ├── public/                  Imagens
 └── src/
-    ├── app/                 Uma pasta por página
+    ├── app/                 Rotas: (en) na raiz e (pt) em /pt/
     ├── components/
     │   ├── layout/          Menu, rodapé, faixas e cabeçalho
     │   ├── projetos/        Cards e lista
@@ -40,7 +52,8 @@ pedroferreira.dev/
     │   ├── filmes/          Catálogo com busca e filtros
     │   ├── fundo/           Animação de partículas, moléculas e gráficos
     │   └── ui/              Foto, ícones, copiar e-mail
-    ├── lib/                 Tipos e leitura do conteúdo
+    ├── telas/               O desenho de cada página, usado pelos dois idiomas
+    ├── lib/                 Idiomas, textos, tipos e leitura do conteúdo
     └── styles/              CSS (cores em base/tokens.css)
 ```
 
@@ -48,7 +61,7 @@ pedroferreira.dev/
 
 ### Escrever um texto no blog
 
-Crie `content/blog/meu-texto.md`. O nome do arquivo vira o endereço `/blog/meu-texto/`.
+Crie `content/blog/en/my-post.md` e `content/blog/pt/my-post.md`. O nome do arquivo vira o endereço `/blog/my-post/` (em português, `/pt/blog/my-post/`). Se existir só uma das versões, ela aparece nos dois idiomas.
 
 ```markdown
 ---
@@ -64,10 +77,10 @@ Escreva aqui.
 
 ### Adicionar um filme
 
-Inclua um item em `content/filmes.json`:
+Inclua um item em `content/filmes.json`. `titulo`, `generos` e `comentario` aceitam um valor único ou um por idioma:
 
 ```json
-{ "titulo": "Nome", "ano": 2024, "direcao": "Quem dirigiu", "generos": ["Drama"], "nota": 4, "comentario": "O que achei." }
+{ "titulo": { "en": "Title", "pt": "Título" }, "ano": 2024, "direcao": "Quem dirigiu", "generos": { "en": ["Drama"], "pt": ["Drama"] }, "nota": 4, "comentario": { "en": "My take.", "pt": "O que achei." } }
 ```
 
 ### Adicionar um projeto
@@ -76,7 +89,7 @@ Copie um arquivo de `content/projetos/`, troque o `id` e inclua-o na lista em `c
 
 ### Criar uma página no menu
 
-Crie `src/app/<nome>/page.tsx` e acrescente o item em `src/components/layout/Menu.tsx`.
+Crie a tela em `src/telas/`, as rotas `src/app/(en)/<name>/page.tsx` e `src/app/(pt)/pt/<name>/page.tsx`, e acrescente o item em `src/components/layout/Menu.tsx` com o nome em `src/lib/textos.ts`.
 
 ## Rascunhos
 
