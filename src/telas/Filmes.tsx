@@ -13,7 +13,7 @@ export default function Filmes({ idioma }: { idioma: Idioma }) {
         {t.chamada}
       </CabecalhoPagina>
       <Faixa tema="light" indice={1}>
-        <div className="wrap">
+        <div className="wrap largo">
           <CatalogoFilmes filmes={listarFilmes(idioma)} />
         </div>
       </Faixa>

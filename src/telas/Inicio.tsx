@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import Faixa from '@/components/layout/Faixa';
+import Experiencia from '@/components/inicio/Experiencia';
 import FotoPerfil from '@/components/ui/FotoPerfil';
-import { Email, GitHub, LinkedIn, Pasta } from '@/components/ui/Icones';
+import { Arquivo, Calendario, Email, GitHub, LinkedIn } from '@/components/ui/Icones';
+import { lerAcademico } from '@/lib/conteudo';
 import { caminho, Idioma } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 import { perfil } from '@content/perfil';
@@ -18,7 +20,15 @@ function Lateral({ numero, titulo, legenda }: { numero: string; titulo: string; 
 
 export default function Inicio({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma].inicio;
-  const { local, sobre, ferramentas, experiencia, formacao } = perfil[idioma];
+  const { local, sobre, ferramentas, experiencia, formacao, premios } = perfil[idioma];
+  const temNotas = lerAcademico() !== null;
+  const indice = [
+    ['tools', t.ferramentas],
+    ['experience', t.experiencia],
+    ['education', t.formacao],
+    ...(premios.length ? [['awards', t.premios]] : []),
+  ];
+  const totalPremios = premios.reduce((soma, p) => soma + (p.vezes ?? 1), 0);
 
   return (
     <>
@@ -28,9 +38,9 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
             <div>
               <FotoPerfil />
               <ul className="index">
-                <li><a href="#tools"><span className="n">01</span><i />{t.ferramentas}</a></li>
-                <li><a href="#experience"><span className="n">02</span><i />{t.experiencia}</a></li>
-                <li><a href="#education"><span className="n">03</span><i />{t.formacao}</a></li>
+                {indice.map(([id, nome], i) => (
+                  <li key={id}><a href={`#${id}`}><span className="n">0{i + 1}</span><i />{nome}</a></li>
+                ))}
               </ul>
             </div>
 
@@ -45,7 +55,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
               </div>
 
               <div className="actions">
-                <Link className="btn primary" href={caminho(idioma, '/projects/')}><Pasta />{t.verProjetos}</Link>
+                <Link className="btn primary" href={caminho(idioma, '/resume/')}><Arquivo />{t.verCurriculo}</Link>
                 <Link className="btn" href={caminho(idioma, '/contact/')}><Email />{t.falar}</Link>
                 <a className="icon" href="https://www.linkedin.com/in/ppmferreira/" target="_blank" rel="noopener" aria-label="LinkedIn"><LinkedIn /></a>
                 <a className="icon" href="https://github.com/ppmferreira" target="_blank" rel="noopener" aria-label="GitHub"><GitHub /></a>
@@ -63,7 +73,15 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
               {ferramentas.map((g) => (
                 <div className="row" key={g.grupo}>
                   <dt>{g.grupo}</dt>
-                  <dd>{g.itens.map((i) => <span className="chip" key={i}>{i}</span>)}</dd>
+                  <dd>
+                    {g.itens.map((i) =>
+                      typeof i === 'string' ? (
+                        <span className="chip" key={i}>{i}</span>
+                      ) : (
+                        <span className="chip tempo" key={i.nome}><b>{i.nome}</b><small>{t.anos(i.anos)}</small></span>
+                      ),
+                    )}
+                  </dd>
                 </div>
               ))}
             </dl>
@@ -75,16 +93,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
         <div className="wrap">
           <section className="sec" id="experience">
             <Lateral numero="02" titulo={t.experiencia} legenda={t.experienciaLegenda(experiencia.length)} />
-            <ol className="tl">
-              {experiencia.map((e, i) => (
-                <li className={i === 0 ? 'now' : undefined} key={e.cargo + e.periodo}>
-                  <h3>{e.cargo}</h3>
-                  <p className="org"><b>{e.empresa}</b></p>
-                  <time>{e.periodo}</time>
-                  <p>{e.descricao}</p>
-                </li>
-              ))}
-            </ol>
+            <Experiencia itens={experiencia} mostrarMais={t.mostrarMais} />
           </section>
         </div>
       </Faixa>
@@ -94,17 +103,42 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
           <section className="sec" id="education">
             <Lateral numero="03" titulo={t.formacao} legenda={t.formacaoLegenda} />
             <ol className="tl">
-              {formacao.map((f) => (
+              {formacao.map((f, i) => (
                 <li key={f.curso}>
                   <h3>{f.curso}</h3>
-                  <p className="org"><b>{f.sigla}</b> · {f.instituicao}</p>
-                  <time>{f.periodo}</time>
+                  <p className="org"><b>{f.instituicao}</b> · {f.sigla}</p>
+                  <p className="quando"><span><Calendario /><time>{f.periodo}</time></span></p>
+                  {f.tags && <ul className="marcas">{f.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
+                  {i === 0 && temNotas && <Link className="btn" href={caminho(idioma, '/academics/')}>{t.verNotas} →</Link>}
                 </li>
               ))}
             </ol>
           </section>
         </div>
       </Faixa>
+
+      {premios.length > 0 && (
+        <Faixa tema="dark" indice={4}>
+          <div className="wrap">
+            <section className="sec" id="awards">
+              <Lateral numero="04" titulo={t.premios} legenda={t.premiosLegenda(totalPremios)} />
+              <ul className="premios">
+                {premios.map((p) => (
+                  <li key={p.titulo}>
+                    <span className="vezes">{p.vezes ?? 1}×</span>
+                    <div>
+                      <h3>{p.link ? <a href={p.link} target="_blank" rel="noopener">{p.titulo} ↗</a> : p.titulo}</h3>
+                      <p className="org">{p.instituicao}</p>
+                      {p.descricao && <p>{p.descricao}</p>}
+                      {p.itens && <ul className="topicos">{p.itens.map((x) => <li key={x}>{x}</li>)}</ul>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </Faixa>
+      )}
     </>
   );
 }

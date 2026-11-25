@@ -1,0 +1,31 @@
+/* Currículo: folha branca na tela e página limpa no PDF. */
+.cv-area{max-width:820px;margin-inline:auto;padding:36px 20px 64px}
+.cv-barra{display:flex;justify-content:flex-end;margin-bottom:18px}
+.folha{padding:clamp(22px,5vw,48px);background:#fff;color:#141414;font-size:14.5px;line-height:1.55}
+.folha header{text-align:center}
+.folha h1{margin:0 0 4px;font:700 28px/1.2 var(--sans);letter-spacing:-.01em;color:#0a0a0a}
+.folha .contatos a{color:#C2410C}
+.folha section{margin-top:20px}
+.folha h2{padding-bottom:3px;margin-bottom:8px;border-bottom:1.5px solid #141414;font:700 14px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase}
+.folha section p+p{margin-top:5px}
+.folha .cargo+.cargo{margin-top:13px}
+.folha .linha{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.folha h3{font:700 14.5px/1.4 var(--sans)}
+.folha h3 span{font-weight:400}
+.folha time{color:#525252;font-size:13.5px}
+.folha .empresa{color:#525252;font-style:italic}
+.folha ul{padding-left:18px;margin-top:5px}
+
+@page{margin:14mm}
+@media print{
+  html,body{background:#fff}
+  .top,.cv-barra,.cv canvas.scene{display:none!important}
+  main{padding:0}
+  .band.cv{background:#fff}
+  .cv-area{max-width:none;padding:0}
+  .folha{padding:0;font-size:10.5pt}
+  .folha h3,.folha time,.folha h2{font-size:10.5pt}
+  .folha h1{font-size:18pt}
+  .folha .cargo{break-inside:avoid}
+  .folha h2{break-after:avoid}
+}

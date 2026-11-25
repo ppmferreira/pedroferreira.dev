@@ -28,7 +28,9 @@ O inglês é o principal e fica na raiz (`/`, `/projects/`). O português fica e
 | O que mudar | Onde |
 | --- | --- |
 | Botões, títulos e avisos | `src/lib/textos.ts` |
-| Apresentação, experiência e formação | `content/perfil.ts` (blocos `en` e `pt`) |
+| Apresentação, experiência, formação, prêmios e currículo | `content/perfil.ts` (blocos `en` e `pt`) |
+| Disciplinas e notas (aba Academics) | `content/academico.ts` |
+| Vídeos | `content/videos.json` |
 | Projetos | `content/projetos/` (blocos `en` e `pt` em cada arquivo) |
 | Blog | `content/blog/en/` e `content/blog/pt/`, com o mesmo nome de arquivo |
 | Filmes | `content/filmes.json` |
@@ -41,6 +43,8 @@ pedroferreira.dev/
 │   ├── perfil.ts            Apresentação, ferramentas, experiência e formação
 │   ├── projetos/            Um arquivo por projeto (a ordem fica em index.ts)
 │   ├── blog/                Um arquivo .md por texto, em en/ e pt/
+│   ├── academico.ts         Disciplinas e notas
+│   ├── videos.json          Lista de vídeos
 │   └── filmes.json          Catálogo de filmes
 ├── public/                  Imagens
 └── src/

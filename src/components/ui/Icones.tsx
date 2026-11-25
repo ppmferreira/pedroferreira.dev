@@ -22,3 +22,21 @@ export const Arquivo = () => (
 export const Fechar = () => (
   <svg {...traco}><path d="M6 6l12 12M18 6 6 18" /></svg>
 );
+export const Calendario = () => (
+  <svg {...traco}><rect x="3" y="5" width="18" height="16" rx="1" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+);
+export const Local = () => (
+  <svg {...traco}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+);
+export const Baixar = () => (
+  <svg {...traco}><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+);
+export const Info = () => (
+  <svg {...traco}><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+);
+export const Play = () => (
+  <svg {...cheio}><path d="M8 5.5v13l11-6.5z" /></svg>
+);
+export const Limpar = () => (
+  <svg {...traco}><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v4h-4" /></svg>
+);

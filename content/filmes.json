@@ -2,6 +2,8 @@
   {
     "titulo": { "en": "Example movie A", "pt": "Filme de exemplo A" },
     "ano": 2020,
+    "tipo": "filme",
+    "duracao": 118,
     "direcao": "Director name",
     "generos": { "en": ["Drama"], "pt": ["Drama"] },
     "nota": 4,
@@ -9,8 +11,10 @@
     "rascunho": true
   },
   {
-    "titulo": { "en": "Example movie B", "pt": "Filme de exemplo B" },
+    "titulo": { "en": "Example series B", "pt": "Série de exemplo B" },
     "ano": 1999,
+    "tipo": "serie",
+    "duracao": 480,
     "generos": { "en": ["Science fiction", "Action"], "pt": ["Ficção científica", "Ação"] },
     "nota": 5,
     "rascunho": true

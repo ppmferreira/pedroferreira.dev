@@ -21,11 +21,14 @@ export default function Blog({ idioma }: { idioma: Idioma }) {
             <ul className="posts">
               {posts.map((p) => (
                 <li key={p.slug}>
-                  <Link href={caminho(idioma, `/blog/${p.slug}/`)}>
-                    <time dateTime={p.data}>{dataPorExtenso(p.data, idioma)}</time>
-                    <h2 lang={LOCALE[p.idioma]}>{p.titulo}{p.rascunho && <span className="rascunho">{t.rascunho}</span>}</h2>
-                    <p lang={LOCALE[p.idioma]}>{p.resumo}</p>
-                    <span className="tags">{p.tags.map((tag) => <span className="chip" key={tag}>{tag}</span>)}</span>
+                  <Link href={caminho(idioma, `/blog/${p.slug}/`)} lang={LOCALE[p.idioma]}>
+                    <span className="capa">{p.capa ? <img src={p.capa} alt="" loading="lazy" /> : <b aria-hidden="true">{p.titulo.charAt(0)}</b>}</span>
+                    <span className="corpo">
+                      <h2>{p.titulo}</h2>
+                      <p>{p.resumo}</p>
+                      <time dateTime={p.data}>{dataPorExtenso(p.data, idioma)}</time>
+                      {p.rascunho && <span className="rascunho" lang={LOCALE[idioma]}>{t.rascunho}</span>}
+                    </span>
                   </Link>
                 </li>
               ))}

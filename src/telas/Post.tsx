@@ -35,9 +35,23 @@ export default function Post({ idioma, slug }: { idioma: Idioma; slug: string })
       </CabecalhoPagina>
       <Faixa tema="light" indice={1}>
         <div className="wrap">
-          {/* o HTML vem dos seus próprios arquivos em content/blog */}
-          {post && <article className="texto" lang={LOCALE[post.idioma]} dangerouslySetInnerHTML={{ __html: post.html }} />}
-          <p className="voltar"><Link className="btn" href={caminho(idioma, '/blog/')}>{t.voltar}</Link></p>
+          {post && (
+            <div className={post.indice.length ? 'leitura com-indice' : 'leitura'}>
+              <div className="coluna">
+                {post.resumo && <p className="chamada" lang={LOCALE[post.idioma]}>{post.resumo}</p>}
+                {post.capa && <img className="capa-post" src={post.capa} alt="" />}
+                {/* o HTML vem dos seus próprios arquivos em content/blog */}
+                <article className="texto" lang={LOCALE[post.idioma]} dangerouslySetInnerHTML={{ __html: post.html }} />
+              </div>
+              {post.indice.length > 0 && (
+                <nav className="indice-post" aria-label={t.nestaPagina}>
+                  <b>{t.nestaPagina}</b>
+                  <ul lang={LOCALE[post.idioma]}>{post.indice.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.titulo}</a></li>)}</ul>
+                </nav>
+              )}
+            </div>
+          )}
+          <p className="voltar"><Link className="btn" href={caminho(idioma, '/blog/')}>← {t.voltar}</Link></p>
         </div>
       </Faixa>
     </>

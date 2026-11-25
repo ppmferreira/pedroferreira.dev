@@ -2,14 +2,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import { academico } from '@content/academico';
 import filmesJson from '@content/filmes.json';
-import { IDIOMAS, Idioma, LOCALE, Traduzido } from './i18n';
-import type { Filme, FilmeBruto, Post } from './tipos';
+import videosJson from '@content/videos.json';
+import { IDIOMAS, Idioma, LOCALE, Traduzido, traduzir } from './i18n';
+import type { Filme, FilmeBruto, Post, Video, VideoBruto } from './tipos';
 
 /** Rascunhos aparecem no `npm run dev` e ficam fora do site publicado. */
 export const mostrarRascunhos = process.env.NODE_ENV !== 'production';
 
+const visivel = (item: { rascunho?: boolean }) => mostrarRascunhos || !item.rascunho;
+
 const PASTA_BLOG = path.join(process.cwd(), 'content', 'blog');
+
+/** Dá um endereço a cada título de seção (##) e monta o índice do texto. */
+function indexar(html: string) {
+  const indice: Post['indice'] = [];
+  const usados = new Set<string>();
+  const comIds = html.replace(/<h2>(.*?)<\/h2>/g, (_, interno: string) => {
+    const titulo = interno
+      .replace(/<[^>]+>/g, '')
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;/g, "'")
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&');
+    const base = titulo.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    let id = base;
+    for (let n = 2; usados.has(id); n++) id = `${base}-${n}`;
+    usados.add(id);
+    indice.push({ id, titulo });
+    return `<h2 id="${id}">${interno}</h2>`;
+  });
+  return { html: comIds, indice };
+}
 
 function lerPasta(idioma: Idioma): Post[] {
   const pasta = path.join(PASTA_BLOG, idioma);
@@ -24,13 +50,14 @@ function lerPasta(idioma: Idioma): Post[] {
         titulo: String(data.titulo ?? arquivo),
         data: data.data instanceof Date ? data.data.toISOString().slice(0, 10) : String(data.data ?? ''),
         resumo: String(data.resumo ?? ''),
+        capa: data.capa ? String(data.capa) : undefined,
         tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
         rascunho: data.rascunho === true,
         idioma,
-        html: marked.parse(content, { async: false }),
+        ...indexar(marked.parse(content, { async: false })),
       };
     })
-    .filter((p) => mostrarRascunhos || !p.rascunho);
+    .filter(visivel);
 }
 
 /** Textos no idioma pedido; o que ainda não foi traduzido aparece no outro idioma. */
@@ -51,15 +78,25 @@ export function dataPorExtenso(iso: string, idioma: Idioma) {
 }
 
 export function listarFilmes(idioma: Idioma): Filme[] {
-  // aceita um valor único ou um objeto { en, pt }
-  const escolher = <T extends string | string[]>(v: T | Traduzido<T>) =>
-    (typeof v === 'string' || Array.isArray(v) ? v : v[idioma]) as T;
-  return (filmesJson as FilmeBruto[])
-    .filter((f) => mostrarRascunhos || !f.rascunho)
-    .map((f) => ({
-      ...f,
-      titulo: escolher(f.titulo),
-      generos: escolher(f.generos),
-      comentario: f.comentario === undefined ? undefined : escolher(f.comentario),
-    }));
+  const generos = (v: string[] | Traduzido<string[]>) => (Array.isArray(v) ? v : v[idioma]);
+  return (filmesJson as FilmeBruto[]).filter(visivel).map((f) => ({
+    ...f,
+    titulo: traduzir(f.titulo, idioma),
+    generos: generos(f.generos),
+    comentario: f.comentario === undefined ? undefined : traduzir(f.comentario, idioma),
+  }));
+}
+
+export function listarVideos(idioma: Idioma): Video[] {
+  return (videosJson as VideoBruto[]).filter(visivel).map((v) => ({
+    ...v,
+    titulo: traduzir(v.titulo, idioma),
+    categoria: traduzir(v.categoria, idioma),
+    descricao: v.descricao === undefined ? undefined : traduzir(v.descricao, idioma),
+  }));
+}
+
+/** O histórico acadêmico, ou null enquanto não houver o que publicar. */
+export function lerAcademico() {
+  return visivel(academico) && academico.semestres.length ? academico : null;
 }

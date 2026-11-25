@@ -1,0 +1,17 @@
+[
+  {
+    "youtube": "",
+    "titulo": { "en": "Example video A", "pt": "Vídeo de exemplo A" },
+    "canal": "Channel name",
+    "categoria": { "en": "Pharmacy", "pt": "Farmácia" },
+    "descricao": { "en": "Why this video is worth watching.", "pt": "Por que vale assistir a este vídeo." },
+    "rascunho": true
+  },
+  {
+    "youtube": "",
+    "titulo": { "en": "Example video B", "pt": "Vídeo de exemplo B" },
+    "canal": "Channel name",
+    "categoria": { "en": "Data", "pt": "Dados" },
+    "rascunho": true
+  }
+]

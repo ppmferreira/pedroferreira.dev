@@ -9,3 +9,4 @@
 .actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .accent .btn{background:#0a0a0a;border-color:#0a0a0a;color:#fff}
 .accent .btn:hover{background:#fff;border-color:#fff;color:#0a0a0a}
+.btn:disabled{opacity:.5;cursor:default}
