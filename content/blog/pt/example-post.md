@@ -3,6 +3,7 @@ titulo: Post de exemplo
 data: 2026-11-25
 resumo: Um modelo para você copiar. Só aparece no ambiente de desenvolvimento.
 tags: [exemplo]
+capa: /img/blog/example.svg
 rascunho: true
 ---
 

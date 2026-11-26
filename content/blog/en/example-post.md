@@ -3,6 +3,7 @@ titulo: Example post
 data: 2026-11-25
 resumo: A template for you to copy. It only shows up in development.
 tags: [example]
+capa: /img/blog/example.svg
 rascunho: true
 ---
 

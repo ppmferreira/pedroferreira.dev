@@ -1,22 +1,17 @@
 [
   {
-    "titulo": { "en": "Example movie A", "pt": "Filme de exemplo A" },
-    "ano": 2020,
+    "titulo": { "en": "Spider-Man: Brand New Day", "pt": "Homem-Aranha: Um Novo Dia" },
+    "imdb": "tt22084616",
+    "ano": 2026,
     "tipo": "filme",
-    "duracao": 118,
-    "direcao": "Director name",
-    "generos": { "en": ["Drama"], "pt": ["Drama"] },
-    "nota": 4,
-    "comentario": { "en": "Replace this with your own comment.", "pt": "Troque por um comentário seu." },
-    "rascunho": true
-  },
-  {
-    "titulo": { "en": "Example series B", "pt": "Série de exemplo B" },
-    "ano": 1999,
-    "tipo": "serie",
-    "duracao": 480,
-    "generos": { "en": ["Science fiction", "Action"], "pt": ["Ficção científica", "Ação"] },
-    "nota": 5,
-    "rascunho": true
+    "duracao": 145,
+    "capa": { "en": "https://image.tmdb.org/t/p/w500/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg", "pt": "https://image.tmdb.org/t/p/w500/x0nvYzQpyJc5pdT9lMnkMuYAg0O.jpg" },
+    "fundo": "https://image.tmdb.org/t/p/w1280/r08LxMJCbf1SiJIWeyH9aJmdqwC.jpg",
+    "direcao": "Destin Daniel Cretton",
+    "generos": { "en": ["Science Fiction", "Action", "Adventure"], "pt": ["Ficção científica", "Ação", "Aventura"] },
+    "sinopse": { "en": "Fighting crime full-time as Spider-Man in a world that doesn't remember him—and the pressure of seeing his old friends move on without him—sparks a change in Peter Parker he may not have the power to control. But that transformation might also be the only thing that can stop a shocking new threat to the city and those he loves - a powerful villain no one can even see.", "pt": "É um novo dia para Peter Parker. Combatendo o crime em tempo integral como Homem-Aranha em um mundo que não se lembra mais dele e lidando com a pressão de ver seus antigos amigos seguirem em frente sem sua presença, Peter passa por uma mudança que talvez nem ele tenha o poder de controlar. Mas essa transformação também pode ser a única coisa capaz de deter uma surpreendente nova ameaça à cidade e às pessoas que ele ama: um poderoso vilão que ninguém sequer consegue enxergar." },
+    "assistido": "2026-11-23",
+    "onde": "Prime Video",
+    "tmdb": { "id": 969681, "atualizado": "2026-11-26" }
   }
 ]

@@ -27,7 +27,7 @@ export default function Curriculo({ idioma }: { idioma: Idioma }) {
         <article className="folha">
           <header>
             <h1>{p.nomeCompleto}</h1>
-            <p><b>{textos[idioma].inicio.cargo}</b> | {p.local}</p>
+            <p><b>{textos[idioma].inicio.cargoCompleto}</b> | {p.local}</p>
             <p className="contatos">
               <a href={`mailto:${EMAIL}`}>{EMAIL}</a> | <a href="https://www.linkedin.com/in/ppmferreira/">LinkedIn</a> |{' '}
               <a href="https://github.com/ppmferreira">GitHub</a> | <a href="https://pedroferreira.dev">{t.portfolio}</a>
@@ -36,7 +36,7 @@ export default function Curriculo({ idioma }: { idioma: Idioma }) {
 
           <Secao titulo={t.resumo}>
             {/* o HTML vem do seu próprio arquivo content/perfil.ts */}
-            {p.sobre.map((x) => <p key={x} dangerouslySetInnerHTML={{ __html: x }} />)}
+            {(p.resumoCurriculo ? [p.resumoCurriculo] : p.sobre).map((x) => <p key={x} dangerouslySetInnerHTML={{ __html: x }} />)}
           </Secao>
 
           <Secao titulo={t.experiencia}>

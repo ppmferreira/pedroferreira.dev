@@ -22,9 +22,10 @@ import '@/styles/modal/janela.css';
 import '@/styles/modal/conteudo.css';
 import '@/styles/modal/diagramas.css';
 import '@/styles/modal/desafios.css';
+import '@/styles/layout/transicoes.css';
 
 const sans = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-sans' });
-const serif = Merriweather({ subsets: ['latin'], style: ['italic'], weight: ['400', '700'], variable: '--font-serif' });
+const serif = Merriweather({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['400', '700'], variable: '--font-serif' });
 const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const classesFontes = `${sans.variable} ${serif.variable} ${mono.variable}`;

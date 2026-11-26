@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
+import BarraCarregando from './BarraCarregando';
 import Menu from './Menu';
 import ProvedorIdioma from './ProvedorIdioma';
 import Rodape from './Rodape';
@@ -25,6 +26,7 @@ export default function Documento({ fontes, idiomaFixo, children }: Props) {
       <body>
         <ProvedorIdioma idioma={idioma}>
           <Menu />
+          <BarraCarregando />
           <main>{children}</main>
           <Rodape />
         </ProvedorIdioma>

@@ -40,6 +40,9 @@ export const Play = () => (
 export const Limpar = () => (
   <svg {...traco}><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v4h-4" /></svg>
 );
+export const Voltar = () => (
+  <svg {...traco}><path d="M19 12H5M11 6l-6 6 6 6" /></svg>
+);
 export const Seta = () => (
   <svg {...traco}><path d="m6 9 6 6 6-6" /></svg>
 );

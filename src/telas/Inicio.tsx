@@ -1,17 +1,17 @@
 import Link from 'next/link';
 import Faixa from '@/components/layout/Faixa';
 import Experiencia from '@/components/inicio/Experiencia';
+import TempoDeUso from '@/components/inicio/TempoDeUso';
 import FotoPerfil from '@/components/ui/FotoPerfil';
-import { Arquivo, Calendario, Email, GitHub, LinkedIn } from '@/components/ui/Icones';
+import { Arquivo, Calendario, Email, GitHub, LinkedIn, Local } from '@/components/ui/Icones';
 import { lerAcademico } from '@/lib/conteudo';
 import { caminho, Idioma } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 import { perfil } from '@content/perfil';
 
-function Lateral({ numero, titulo, legenda }: { numero: string; titulo: string; legenda: string }) {
+function Lateral({ titulo, legenda }: { titulo: string; legenda: string }) {
   return (
     <div className="side">
-      <p className="num">{numero}</p>
       <h2>{titulo}</h2>
       <p>{legenda}</p>
     </div>
@@ -22,8 +22,10 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
   const t = textos[idioma].inicio;
   const { local, sobre, ferramentas, experiencia, formacao, premios } = perfil[idioma];
   const temNotas = lerAcademico() !== null;
+  const anoGerado = new Date().getFullYear();
+  const temTempo = ferramentas.some((g) => g.itens.some((i) => typeof i !== 'string'));
   const indice = [
-    ['tools', t.ferramentas],
+    ['skills', t.ferramentas],
     ['experience', t.experiencia],
     ['education', t.formacao],
     ...(premios.length ? [['awards', t.premios]] : []),
@@ -38,8 +40,8 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
             <div>
               <FotoPerfil />
               <ul className="index">
-                {indice.map(([id, nome], i) => (
-                  <li key={id}><a href={`#${id}`}><span className="n">0{i + 1}</span><i />{nome}</a></li>
+                {indice.map(([id, nome]) => (
+                  <li key={id}><a href={`#${id}`}><i />{nome}</a></li>
                 ))}
               </ul>
             </div>
@@ -47,7 +49,10 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
             <div>
               <Link className="badge" href={caminho(idioma, '/contact/')}><i />{t.selo}</Link>
               <h1>Pedro Ferreira</h1>
-              <p className="role"><b>{t.cargo}</b><i>/</i>{local}</p>
+              <p className="role"><b>{t.cargo}</b><span><Local />{local}</span></p>
+              <ul className="areas" aria-label={t.areasRotulo}>
+                {t.areas.map((a) => <li key={a}>{a}</li>)}
+              </ul>
 
               <div className="about">
                 {/* o HTML vem do seu próprio arquivo content/perfil.ts */}
@@ -67,8 +72,8 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
 
       <Faixa tema="gray" indice={1}>
         <div className="wrap">
-          <section className="sec" id="tools">
-            <Lateral numero="01" titulo={t.ferramentas} legenda={t.ferramentasLegenda} />
+          <section className="sec" id="skills">
+            <Lateral titulo={t.ferramentas} legenda={temTempo ? t.ferramentasTempo : t.ferramentasLegenda} />
             <dl className="skills">
               {ferramentas.map((g) => (
                 <div className="row" key={g.grupo}>
@@ -78,7 +83,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
                       typeof i === 'string' ? (
                         <span className="chip" key={i}>{i}</span>
                       ) : (
-                        <span className="chip tempo" key={i.nome}><b>{i.nome}</b><small>{t.anos(i.anos)}</small></span>
+                        <span className="chip tempo" key={i.nome}><b>{i.nome}</b><TempoDeUso desde={i.desde} anoGerado={anoGerado} /></span>
                       ),
                     )}
                   </dd>
@@ -92,7 +97,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
       <Faixa tema="dark" indice={2}>
         <div className="wrap">
           <section className="sec" id="experience">
-            <Lateral numero="02" titulo={t.experiencia} legenda={t.experienciaLegenda(experiencia.length)} />
+            <Lateral titulo={t.experiencia} legenda={t.experienciaLegenda(experiencia.length)} />
             <Experiencia itens={experiencia} mostrarMais={t.mostrarMais} />
           </section>
         </div>
@@ -101,7 +106,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
       <Faixa tema="gray" indice={3}>
         <div className="wrap">
           <section className="sec" id="education">
-            <Lateral numero="03" titulo={t.formacao} legenda={t.formacaoLegenda} />
+            <Lateral titulo={t.formacao} legenda={t.formacaoLegenda} />
             <ol className="tl">
               {formacao.map((f, i) => (
                 <li key={f.curso}>
@@ -121,7 +126,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
         <Faixa tema="dark" indice={4}>
           <div className="wrap">
             <section className="sec" id="awards">
-              <Lateral numero="04" titulo={t.premios} legenda={t.premiosLegenda(totalPremios)} />
+              <Lateral titulo={t.premios} legenda={t.premiosLegenda(totalPremios)} />
               <ul className="premios">
                 {premios.map((p) => (
                   <li key={p.titulo}>

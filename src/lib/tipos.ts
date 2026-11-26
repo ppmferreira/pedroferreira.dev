@@ -31,8 +31,10 @@ export type Perfil = {
   local: string;
   /** parágrafos da apresentação; aceitam <strong> */
   sobre: string[];
-  /** um item pode ser só o nome ou { nome, anos } para mostrar o tempo de uso */
-  ferramentas: { grupo: string; itens: (string | { nome: string; anos: number })[] }[];
+  /** resumo do currículo; sem ele, o currículo usa `sobre` */
+  resumoCurriculo?: string;
+  /** skills por categoria; um item pode ser só o nome ou { nome, desde: ano de início } */
+  ferramentas: { grupo: string; itens: (string | { nome: string; desde: number })[] }[];
   /** Da função mais recente para a mais antiga; a primeira aparece como atual. */
   experiencia: {
     cargo: string;
@@ -87,8 +89,11 @@ export type VideoBruto = {
 export type Video = { youtube: string; titulo: string; canal: string; categoria: string; descricao?: string; rascunho?: boolean };
 
 /** No filmes.json, um texto pode ser único ou ter uma versão por idioma: { "en": "...", "pt": "..." } */
-export type FilmeBruto = Omit<Filme, 'titulo' | 'generos' | 'comentario'> & {
+export type FilmeBruto = Omit<Filme, 'titulo' | 'capa' | 'generos' | 'sinopse' | 'onde' | 'opiniao'> & {
   titulo: Texto;
+  capa?: Texto;
+  sinopse?: Texto;
+  onde?: Texto;
   generos: string[] | Traduzido<string[]>;
   comentario?: Texto;
 };
@@ -98,15 +103,30 @@ export type Filme = {
   ano: number;
   /** 'filme' quando não informado */
   tipo?: 'filme' | 'serie';
+  /** código no IMDb (o trecho 'tt1234567' do endereço) */
+  imdb?: string;
   /** em minutos (série: total assistido) */
   duracao?: number;
-  /** pôster em public/ (ex.: '/img/filmes/x.jpg') */
+  /** pôster: imagem em public/ (ex.: '/img/filmes/x.jpg') ou endereço do TMDB */
   capa?: string;
+  /** com true, a importação não troca a duração (o total que você assistiu) */
+  duracaoManual?: boolean;
+  /** preenchido por `npm run titulo`; os termos do TMDB pedem renovar em até 6 meses */
+  tmdb?: { id: number; atualizado: string };
+  /** imagem larga do topo do painel: em public/ ou endereço do TMDB */
+  fundo?: string;
+  /** em séries, quem criou */
   direcao?: string;
   generos: string[];
+  sinopse?: string;
+  /** quando assisti: 'AAAA-MM' ou 'AAAA-MM-DD' */
+  assistido?: string;
+  /** onde assisti: cinema, serviço de streaming etc. */
+  onde?: string;
   /** de 0 a 5 */
   nota?: number;
-  comentario?: string;
+  /** minha opinião já em HTML, e o idioma em que foi escrita */
+  opiniao?: { html: string; idioma: Idioma };
   /** rascunhos só aparecem no ambiente de desenvolvimento */
   rascunho?: boolean;
 };

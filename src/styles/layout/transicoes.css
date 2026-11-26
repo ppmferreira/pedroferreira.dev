@@ -1,0 +1,34 @@
+/* Troca de página: barra de carregamento no topo e conteúdo que surge em sequência.
+   Quem pede menos movimento no sistema não vê as animações (base/reset.css). */
+.carregando{position:fixed;top:50px;left:0;right:0;z-index:19;height:3px;background:var(--or);box-shadow:0 0 12px rgba(255,106,19,.7);opacity:0;transform:scaleX(0);transform-origin:left;pointer-events:none}
+.carregando.indo{opacity:1;transform:scaleX(.85);transition:transform 6s cubic-bezier(.05,.8,.2,1)}
+.carregando.pronta{opacity:0;transform:scaleX(1);transition:transform .25s ease,opacity .3s ease .3s}
+
+/* Só opacidade e deslocamento nos blocos grandes, que são leves para o computador; o desfoque fica nos textos do topo.
+   O preenchimento "backwards" devolve o elemento ao normal no fim, sem atrapalhar os efeitos de passar o mouse. */
+@keyframes surgir{from{opacity:0;transform:translateY(18px)}}
+@keyframes surgirNitido{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
+
+/* títulos do topo */
+.pagehead>:not(canvas),.post-volta,.post>header>*,.intro>div{animation:surgirNitido .6s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--atraso,0s)}
+.pagehead>:not(canvas):nth-of-type(1){--atraso:.08s}
+.pagehead>p:last-of-type,.post>header>.chamada{--atraso:.16s}
+.post>header>.post-meta,.intro>div+div{--atraso:.12s}
+
+/* corpo da página, logo depois */
+.sec>*,.totais,.filtros,.contagem,.filmes li,.credito-tmdb,.project,.moregh,.posts li,.galeria>.abas,.galeria li,.contato>*,.academico>.aviso,.academico>.progresso,.semestre,.cv-barra,.folha,.capa-post,.leitura,.vazio{animation:surgir .55s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--atraso,.22s)}
+.filtros,.contato>:nth-child(2),.folha,.capa-post{--atraso:.28s}
+.contagem,.leitura{--atraso:.34s}
+
+/* cartões e listas entram um depois do outro */
+:is(.filmes li,.posts li,.galeria li,.semestre,.project):nth-child(1){--atraso:.34s}
+:is(.filmes li,.posts li,.galeria li,.semestre,.project):nth-child(2){--atraso:.41s}
+:is(.filmes li,.posts li,.galeria li,.semestre,.project):nth-child(3){--atraso:.48s}
+:is(.filmes li,.posts li,.galeria li,.semestre,.project):nth-child(4){--atraso:.55s}
+:is(.filmes li,.posts li,.galeria li,.semestre,.project):nth-child(5){--atraso:.62s}
+:is(.filmes li,.posts li,.galeria li,.semestre,.project):nth-child(n+6){--atraso:.69s}
+
+@media print{
+  *{animation:none!important}
+  .carregando{display:none}
+}

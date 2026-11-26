@@ -1,15 +1,20 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useIdioma } from '../layout/ProvedorIdioma';
+import Contador from '../ui/Contador';
 import { Limpar } from '../ui/Icones';
+import { duracaoCurta, Estrelas } from './formatos';
+import PainelFilme from './PainelFilme';
 import { LOCALE } from '@/lib/i18n';
 import type { Filme } from '@/lib/tipos';
 
 // ignora acentos e maiúsculas na busca
 const normalizar = (s: string) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
-const duracaoCurta = (min: number) => (min >= 60 ? `${Math.floor(min / 60)}h ${min % 60}m` : `${min}m`);
+const PREFIXO = '#title-';
+/** identifica o título no endereço: o código do IMDb ou, sem ele, o nome e o ano */
+const chave = (f: Filme) => f.imdb ?? `${normalizar(f.titulo).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${f.ano}`;
 
 export default function CatalogoFilmes({ filmes }: { filmes: Filme[] }) {
   const { idioma, t } = useIdioma();
@@ -17,6 +22,28 @@ export default function CatalogoFilmes({ filmes }: { filmes: Filme[] }) {
   const limpo = { busca: '', tipo: '', genero: '', estrelas: '', minimo: 0, maximo: maior };
   const [filtro, setFiltro] = useState(limpo);
   const mudar = (parte: Partial<typeof limpo>) => setFiltro((f) => ({ ...f, ...parte }));
+
+  // título aberto no painel; cada um tem link direto: /movies/#title-<código>
+  const [aberto, setAberto] = useState<string | null>(null);
+  const abrir = (id: string) => {
+    setAberto(id);
+    window.history.replaceState(window.history.state, '', PREFIXO + id);
+  };
+  const fechar = useCallback(() => {
+    setAberto(null);
+    if (window.location.hash.startsWith(PREFIXO)) {
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    }
+  }, []);
+  useEffect(() => {
+    const peloEndereco = () => {
+      const { hash } = window.location;
+      if (hash.startsWith(PREFIXO)) setAberto(decodeURIComponent(hash.slice(PREFIXO.length)));
+    };
+    peloEndereco();
+    window.addEventListener('hashchange', peloEndereco);
+    return () => window.removeEventListener('hashchange', peloEndereco);
+  }, []);
 
   const generos = useMemo(
     () => [...new Set(filmes.flatMap((f) => f.generos))].sort((a, b) => a.localeCompare(b, LOCALE[idioma])),
@@ -40,8 +67,8 @@ export default function CatalogoFilmes({ filmes }: { filmes: Filme[] }) {
   return (
     <div className="catalogo">
       <dl className="totais">
-        <div><dt>{t.filmes.horas}</dt><dd>{horas.toLocaleString(LOCALE[idioma])}</dd></div>
-        <div><dt>{t.filmes.titulos}</dt><dd>{filmes.length.toLocaleString(LOCALE[idioma])}</dd></div>
+        <div><dt>{t.filmes.horas}</dt><dd><Contador valor={horas} /></dd></div>
+        <div><dt>{t.filmes.titulos}</dt><dd><Contador valor={filmes.length} /></dd></div>
       </dl>
 
       <div className="filtros">
@@ -94,28 +121,20 @@ export default function CatalogoFilmes({ filmes }: { filmes: Filme[] }) {
       ) : (
         <ul className="filmes">
           {visiveis.map((f) => (
-            <li key={`${f.titulo}-${f.ano}`}>
-              {/* tabIndex permite ver os detalhes pelo teclado e pelo toque */}
-              <div className="poster" tabIndex={0}>
-                {f.capa ? <img src={f.capa} alt={f.titulo} loading="lazy" /> : <h2>{f.titulo}</h2>}
-                <div className="detalhes">
-                  <b>{f.titulo}</b>
-                  <span>{[f.ano, f.duracao && duracaoCurta(f.duracao)].filter(Boolean).join(' · ')}</span>
-                  {f.direcao && <span>{f.direcao}</span>}
-                  <span>{f.generos.join(', ')}</span>
-                  {f.comentario && <p>{f.comentario}</p>}
-                  {f.rascunho && <span className="rascunho">{t.blog.rascunho}</span>}
-                </div>
-              </div>
-              {f.nota !== undefined && (
-                <p className="nota" role="img" aria-label={t.filmes.nota(f.nota)}>
-                  {'★'.repeat(Math.round(f.nota))}<i>{'★'.repeat(5 - Math.round(f.nota))}</i>
-                </p>
-              )}
+            <li key={chave(f)}>
+              <button type="button" aria-haspopup="dialog" onClick={() => abrir(chave(f))}>
+                <span className="poster">
+                  {f.capa ? <img src={f.capa} alt="" loading="lazy" /> : <b aria-hidden="true">{f.titulo}</b>}
+                </span>
+                <span className="sr">{f.titulo} ({f.ano}){f.nota !== undefined && `, ${t.filmes.nota(f.nota)}`}</span>
+                {f.nota !== undefined && <Estrelas nota={f.nota} />}
+              </button>
             </li>
           ))}
         </ul>
       )}
+
+      <PainelFilme filme={filmes.find((f) => chave(f) === aberto)} aoFechar={fechar} />
     </div>
   );
 }

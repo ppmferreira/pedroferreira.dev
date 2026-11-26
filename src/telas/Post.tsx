@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import CabecalhoPagina from '@/components/layout/CabecalhoPagina';
-import Faixa from '@/components/layout/Faixa';
+import IndicePost from '@/components/blog/IndicePost';
+import ProgressoLeitura from '@/components/blog/ProgressoLeitura';
+import { Voltar } from '@/components/ui/Icones';
 import { dataPorExtenso, listarPosts } from '@/lib/conteudo';
 import { caminho, Idioma, LOCALE } from '@/lib/i18n';
 import { metadados } from '@/lib/metadados';
@@ -29,31 +30,33 @@ export default function Post({ idioma, slug }: { idioma: Idioma; slug: string })
   if (!post && slug !== SEM_POSTS) notFound();
 
   return (
-    <>
-      <CabecalhoPagina rotulo="Blog" titulo={post?.titulo ?? t.emBreve}>
-        {post ? dataPorExtenso(post.data, idioma) : t.nenhum}
-      </CabecalhoPagina>
-      <Faixa tema="gray" indice={1}>
-        <div className="wrap">
-          {post && (
-            <div className={post.indice.length ? 'leitura com-indice' : 'leitura'}>
-              <div className="coluna">
-                {post.resumo && <p className="chamada" lang={LOCALE[post.idioma]}>{post.resumo}</p>}
-                {post.capa && <img className="capa-post" src={post.capa} alt="" />}
-                {/* o HTML vem dos seus próprios arquivos em content/blog */}
-                <article className="texto" lang={LOCALE[post.idioma]} dangerouslySetInnerHTML={{ __html: post.html }} />
-              </div>
-              {post.indice.length > 0 && (
-                <nav className="indice-post" aria-label={t.nestaPagina}>
-                  <b>{t.nestaPagina}</b>
-                  <ul lang={LOCALE[post.idioma]}>{post.indice.map((s) => <li key={s.id}><a href={`#${s.id}`}>{s.titulo}</a></li>)}</ul>
-                </nav>
-              )}
-            </div>
-          )}
-          <p className="voltar"><Link className="btn" href={caminho(idioma, '/blog/')}>← {t.voltar}</Link></p>
-        </div>
-      </Faixa>
-    </>
+    <div className="post">
+      <Link className="post-volta" href={caminho(idioma, '/blog/')}><Voltar />{t.voltar}</Link>
+      {post ? (
+        <>
+          <ProgressoLeitura alvo="texto-do-post" />
+          <header>
+            <h1 lang={LOCALE[post.idioma]}>{post.titulo}</h1>
+            {post.resumo && <p className="chamada" lang={LOCALE[post.idioma]}>{post.resumo}</p>}
+            <p className="post-meta">
+              <time dateTime={post.data}>{dataPorExtenso(post.data, idioma)}</time>
+              {post.tags.length > 0 && <span lang={LOCALE[post.idioma]}>{post.tags.join(' · ')}</span>}
+              {post.rascunho && <span className="rascunho">{t.rascunho}</span>}
+            </p>
+          </header>
+          {post.capa && <img className="capa-post" src={post.capa} alt="" />}
+          <div className="leitura">
+            {/* o HTML vem dos seus próprios arquivos em content/blog */}
+            <article id="texto-do-post" className="texto" lang={LOCALE[post.idioma]} dangerouslySetInnerHTML={{ __html: post.html }} />
+            {post.indice.length > 0 && <IndicePost titulo={t.nestaPagina} lang={LOCALE[post.idioma]} secoes={post.indice} />}
+          </div>
+        </>
+      ) : (
+        <header>
+          <h1>{t.emBreve}</h1>
+          <p className="chamada">{t.nenhum}</p>
+        </header>
+      )}
+    </div>
   );
 }

@@ -5,7 +5,8 @@ import { marked } from 'marked';
 import { academico } from '@content/academico';
 import filmesJson from '@content/filmes.json';
 import videosJson from '@content/videos.json';
-import { IDIOMAS, Idioma, LOCALE, Traduzido, traduzir } from './i18n';
+import { IDIOMAS, Idioma, LOCALE, Traduzido, Texto, traduzir } from './i18n';
+import { porIdiomas } from './opinioes';
 import type { Filme, FilmeBruto, Post, Video, VideoBruto } from './tipos';
 
 /** Rascunhos aparecem no `npm run dev` e ficam fora do site publicado. */
@@ -77,13 +78,32 @@ export function dataPorExtenso(iso: string, idioma: Idioma) {
     : d.toLocaleDateString(LOCALE[idioma], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+const PASTA_OPINIOES = path.join(process.cwd(), 'content', 'opinioes');
+
+/**
+ * Minha opinião sobre um título: o arquivo content/opinioes/<código do IMDb>.md, com os dois idiomas.
+ * Sem o texto do idioma pedido vale o `comentario` do filmes.json e, por último, o outro idioma do arquivo.
+ */
+function lerOpiniao(idioma: Idioma, imdb?: string, comentario?: Texto): Filme['opiniao'] {
+  const arquivo = path.join(PASTA_OPINIOES, `${imdb}.md`);
+  const textos = porIdiomas(imdb && fs.existsSync(arquivo) ? fs.readFileSync(arquivo, 'utf8') : '');
+  const html = (texto: string, l: Idioma) => ({ html: marked.parse(texto, { async: false }), idioma: l });
+  if (textos[idioma]) return html(textos[idioma], idioma);
+  if (comentario !== undefined) return html(traduzir(comentario, idioma), idioma);
+  const outro = IDIOMAS.find((l) => textos[l]);
+  return outro && html(textos[outro], outro);
+}
+
 export function listarFilmes(idioma: Idioma): Filme[] {
   const generos = (v: string[] | Traduzido<string[]>) => (Array.isArray(v) ? v : v[idioma]);
-  return (filmesJson as FilmeBruto[]).filter(visivel).map((f) => ({
+  return (filmesJson as FilmeBruto[]).filter(visivel).map(({ comentario, ...f }) => ({
     ...f,
     titulo: traduzir(f.titulo, idioma),
+    capa: f.capa === undefined ? undefined : traduzir(f.capa, idioma),
     generos: generos(f.generos),
-    comentario: f.comentario === undefined ? undefined : traduzir(f.comentario, idioma),
+    sinopse: f.sinopse === undefined ? undefined : traduzir(f.sinopse, idioma),
+    onde: f.onde === undefined ? undefined : traduzir(f.onde, idioma),
+    opiniao: lerOpiniao(idioma, f.imdb, comentario),
   }));
 }
 

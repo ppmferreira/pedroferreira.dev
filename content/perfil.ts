@@ -5,23 +5,41 @@ import type { Perfil } from '@/lib/tipos';
  * Conteúdo da página inicial e do currículo, em inglês (en) e português (pt). Altere sempre os dois.
  *
  * Campos opcionais que aparecem assim que você preencher:
- *   ferramentas: troque 'Python' por { nome: 'Python', anos: 3 }
+ *   resumoCurriculo: resumo curto do currículo; sem ele, o currículo repete o texto de `sobre`
+ *   ferramentas: o tempo de cada skill vem do ano de início, em DESDE (logo abaixo)
  *   experiencia: link, regime, sobreEmpresa, local, itens
  *   premios:     { vezes: 2, titulo: '...', instituicao: '...', descricao: '...', itens: ['...'] }
  *   idiomas:     { idioma: 'English', nivel: 'Advanced' }
  */
+/**
+ * Ano em que comecei com cada skill. O site mostra há quantos anos, pela data de quem está visitando,
+ * então não precisa publicar de novo a cada virada de ano. Sem ano, a skill aparece só com o nome.
+ */
+const DESDE: Record<string, number | undefined> = {
+  java: 2014, sql: 2015, python: 2022,
+  springBoot: 2025, react: 2024, fastApi: 2024,
+  excel: 2016, postgresql: 2022, pythonLibs: 2023, powerBi: 2026,
+  linux: 2016, ia: 2022, apisRest: 2022, git: 2024, docker: 2025,
+};
+
+const h = (nome: string, desde?: number) => (desde ? { nome, desde } : nome);
+
 const en: Perfil = {
   nomeCompleto: 'Pedro Paulo de Melo Ferreira',
   local: 'Recife, Brazil',
+  resumoCurriculo:
+    'Software Engineer with experience building desktop applications, server monitoring systems, automated distribution tools, software for online gaming environments and AI-powered applications. Currently a Trainee at Plantus, applying Python and AI to regulatory information and process improvement in the pharmaceutical industry. Former Vice President of Business at Cápsula Júnior, building the sales process from scratch and tripling closed projects, and Business Coordinator at RN Júnior, with 15+ partnerships and approximately 20% annual revenue growth. Holds a degree in Pharmaceutical Sciences from UFRN.',
   sobre: [
-    'I am a pharmacist with a degree from <strong>UFRN</strong> and I work with <strong>data, BI and applied AI</strong>. I use data analysis and market intelligence to help the pharmaceutical industry and healthcare make better decisions.',
-    'I currently work in <strong>Regulatory Affairs and Quality Assurance</strong> at Plantus, a manufacturer of oils, extracts and sanitizing products. I use Python and AI to organize health regulatory information and show what is pending, what is compliant and what can be improved.',
-    'Before that, I led the commercial team at <strong>Cápsula Júnior</strong> and <strong>RN Júnior</strong>: I built the sales process from scratch, tripling closed projects, and secured more than <strong>15 partnerships</strong> with about <strong>20% growth</strong> in annual revenue. Alongside this, I have always built software, from a <strong>digital health</strong> case study to AI automation tools.',
+    'I\'m a Software Engineer with a degree in <strong>Pharmaceutical Sciences from UFRN</strong> and a background in business development. I build software products at the intersection of <strong>technology, science and business</strong>, combining software engineering, applied AI and data analytics.',
+    'My journey in technology includes developing software for online gaming environments, building desktop applications, server monitoring systems, automated distribution tools and data management solutions. More recently, I\'ve expanded my work into <strong>AI-powered applications, process automation and scientific computing</strong>.',
+    'At <strong>Plantus</strong>, I apply Python and artificial intelligence to information management and process improvement within the pharmaceutical industry, connecting scientific knowledge with technology.',
+    'Previously, I held business leadership roles at <strong>Cápsula Júnior and RN Júnior</strong>, where I built commercial processes from scratch, tripled the number of projects closed, established <strong>15+ partnerships</strong> and contributed to approximately <strong>20% annual revenue growth</strong>.',
   ],
   ferramentas: [
-    { grupo: 'Data and BI', itens: ['Python', 'SQL', 'Pandas', 'NumPy', 'Power BI', 'Excel', 'Matplotlib'] },
-    { grupo: 'Development and AI', itens: ['Java', 'Spring Boot', 'React', 'FastAPI', 'REST APIs', 'PostgreSQL', 'Git', 'Transformers'] },
-    { grupo: 'Pharmacy and business', itens: ['Regulatory Affairs', 'Quality control', 'Market intelligence', 'CRM', 'Technical negotiation'] },
+    { grupo: 'Languages', itens: [h('Java', DESDE.java), h('SQL', DESDE.sql), h('Python', DESDE.python)] },
+    { grupo: 'Frameworks', itens: [h('React', DESDE.react), h('FastAPI', DESDE.fastApi), h('Spring Boot', DESDE.springBoot)] },
+    { grupo: 'Data & BI', itens: [h('Excel', DESDE.excel), h('PostgreSQL', DESDE.postgresql), h('Pandas', DESDE.pythonLibs), h('NumPy', DESDE.pythonLibs), h('Matplotlib', DESDE.pythonLibs), h('Power BI', DESDE.powerBi)] },
+    { grupo: 'Platform & AI', itens: [h('Linux', DESDE.linux), h('AI Development', DESDE.ia), h('REST APIs', DESDE.apisRest), h('Transformers', DESDE.pythonLibs), h('Git', DESDE.git), h('Docker', DESDE.docker)] },
   ],
   experiencia: [
     {
@@ -59,16 +77,20 @@ const en: Perfil = {
 
 const pt: Perfil = {
   nomeCompleto: 'Pedro Paulo de Melo Ferreira',
-  local: 'Recife, PE',
+  local: 'Recife, Brasil',
+  resumoCurriculo:
+    'Engenheiro de Software com experiência no desenvolvimento de aplicações desktop, sistemas de monitoramento de servidores, ferramentas de distribuição automatizada, soluções para jogos online e aplicações de inteligência artificial. Atualmente é Trainee na Plantus, aplicando Python e IA à informação regulatória e à melhoria de processos na indústria farmacêutica. Foi Vice-Presidente de Negócios na Cápsula Júnior, onde estruturou o processo comercial do zero e triplicou os projetos fechados, e Coordenador de Negócios na RN Júnior, com mais de 15 parcerias e cerca de 20% de crescimento no faturamento anual. Formado em Ciências Farmacêuticas pela UFRN.',
   sobre: [
-    'Sou farmacêutico formado pela <strong>UFRN</strong> e trabalho com <strong>dados, BI e IA aplicada</strong>. Uso análise de dados e inteligência de mercado para ajudar a indústria farmacêutica e a saúde a decidir melhor.',
-    'Hoje atuo em <strong>Assuntos Regulatórios e Garantia da Qualidade</strong> na Plantus, indústria de óleos, extratos e saneantes. Uso Python e IA para organizar informação sanitária e mostrar o que está pendente, o que está conforme e o que dá para melhorar.',
-    'Antes, liderei a área comercial da <strong>Cápsula Júnior</strong> e da <strong>RN Júnior</strong>: criei o processo comercial do zero, com projetos fechados triplicados, e passei de <strong>15 parcerias</strong> com cerca de <strong>20% de crescimento</strong> no faturamento anual. Em paralelo, sempre construí software, de um estudo de caso em <strong>saúde digital</strong> a ferramentas de automação com IA.',
+    'Sou Engenheiro de Software, formado em <strong>Ciências Farmacêuticas pela UFRN</strong>, com experiência em desenvolvimento de negócios. Construo produtos digitais na interseção entre <strong>tecnologia, ciência e negócios</strong>, combinando engenharia de software, inteligência artificial aplicada e análise de dados.',
+    'Minha trajetória na tecnologia inclui o desenvolvimento de soluções para jogos online, aplicações desktop, sistemas de monitoramento de servidores, ferramentas de distribuição automatizada e gerenciamento de dados. Mais recentemente, expandi minha atuação para <strong>aplicações de inteligência artificial, automação de processos e computação científica</strong>.',
+    'Na <strong>Plantus</strong>, aplico Python e inteligência artificial à gestão de informações e à melhoria de processos na indústria farmacêutica, conectando conhecimento científico e tecnologia.',
+    'Anteriormente, ocupei posições de liderança de negócios na <strong>Cápsula Júnior e RN Júnior</strong>, onde estruturei processos comerciais do zero, tripliquei o número de projetos fechados, estabeleci <strong>mais de 15 parcerias</strong> e contribuí para um crescimento anual de aproximadamente <strong>20% no faturamento</strong>.',
   ],
   ferramentas: [
-    { grupo: 'Dados e BI', itens: ['Python', 'SQL', 'Pandas', 'NumPy', 'Power BI', 'Excel', 'Matplotlib'] },
-    { grupo: 'Desenvolvimento e IA', itens: ['Java', 'Spring Boot', 'React', 'FastAPI', 'APIs REST', 'PostgreSQL', 'Git', 'Transformers'] },
-    { grupo: 'Farmácia e negócio', itens: ['Assuntos Regulatórios', 'Controle de qualidade', 'Inteligência de mercado', 'CRM', 'Negociação técnica'] },
+    { grupo: 'Linguagens', itens: [h('Java', DESDE.java), h('SQL', DESDE.sql), h('Python', DESDE.python)] },
+    { grupo: 'Frameworks', itens: [h('React', DESDE.react), h('FastAPI', DESDE.fastApi), h('Spring Boot', DESDE.springBoot)] },
+    { grupo: 'Dados & BI', itens: [h('Excel', DESDE.excel), h('PostgreSQL', DESDE.postgresql), h('Pandas', DESDE.pythonLibs), h('NumPy', DESDE.pythonLibs), h('Matplotlib', DESDE.pythonLibs), h('Power BI', DESDE.powerBi)] },
+    { grupo: 'Plataforma & IA', itens: [h('Linux', DESDE.linux), h('Desenvolvimento com IA', DESDE.ia), h('APIs REST', DESDE.apisRest), h('Transformers', DESDE.pythonLibs), h('Git', DESDE.git), h('Docker', DESDE.docker)] },
   ],
   experiencia: [
     {
