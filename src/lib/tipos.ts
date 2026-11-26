@@ -90,7 +90,16 @@ export type VideoBruto = {
   rascunho?: boolean;
 };
 
-export type Video = { youtube: string; titulo: string; canal: string; categoria: string; descricao?: string; rascunho?: boolean };
+export type Video = {
+  youtube: string;
+  titulo: string;
+  canal: string;
+  categoria: string;
+  /** trecho do endereço, igual nos dois idiomas: /videos/engineering/ */
+  categoriaId: string;
+  descricao?: string;
+  rascunho?: boolean;
+};
 
 /** No filmes.json, um texto pode ser único ou ter uma versão por idioma: { "en": "...", "pt": "..." } */
 export type FilmeBruto = Omit<Filme, 'titulo' | 'capa' | 'generos' | 'sinopse' | 'onde' | 'opiniao'> & {

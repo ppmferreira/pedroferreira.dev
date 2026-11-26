@@ -21,6 +21,17 @@ npm run build
 O site pronto fica na pasta `out/`. Envie o **conteúdo** dela para a Hostinger, ou conecte o repositório à Vercel.
 Pare o `npm run dev` antes de compilar.
 
+## PDF do currículo
+
+O botão **Baixar PDF** entrega um arquivo pronto, no idioma da página (os nomes ficam em `content/curriculo-pdf.json`). Os PDFs são impressos a partir das próprias páginas pelo Edge ou pelo Chrome:
+
+- `npm run build` gera os dois em `out/cv/`. Sem navegador no servidor (na Vercel, por exemplo), o build avisa e usa os que estão em `public/cv/`.
+- Depois de mudar o currículo, com o `npm run dev` aberto, atualize `public/cv/` e inclua os arquivos no commit:
+
+```powershell
+npm.cmd run curriculo:pdf
+```
+
 ## Animações
 
 Ao trocar de página, uma linha laranja aparece sob o menu e o conteúdo surge em sequência (`src/styles/layout/transicoes.css`). Os totais da aba Cinema contam a partir de zero. Quem pede menos movimento no sistema não vê as animações.
@@ -50,9 +61,10 @@ pedroferreira.dev/
 │   ├── blog/                Um arquivo .md por texto, em en/ e pt/
 │   ├── academico.ts         Disciplinas concluídas
 │   ├── videos.json          Lista de vídeos
+│   ├── curriculo-pdf.json   Nomes dos PDFs do currículo
 │   ├── filmes.json          Catálogo de filmes e séries
 │   └── opinioes/            Um arquivo .md por título, com os dois idiomas
-├── public/                  Imagens
+├── public/                  Imagens e PDFs do currículo
 └── src/
     ├── app/                 Rotas: (en) na raiz e (pt) em /pt/
     ├── components/
@@ -115,6 +127,16 @@ npm.cmd run titulo -- tt22084616 --nota 4
 ```json
 { "titulo": { "en": "Title", "pt": "Título" }, "ano": 2024, "direcao": "Quem dirigiu", "generos": { "en": ["Drama"], "pt": ["Drama"] }, "nota": 4, "comentario": { "en": "My take.", "pt": "O que achei." } }
 ```
+
+### Adicionar um vídeo
+
+Inclua um item no começo de `content/videos.json`. `youtube` é o código que vem depois de `watch?v=`; `titulo`, `categoria` e `descricao` aceitam um valor único ou um por idioma:
+
+```json
+{ "youtube": "GPM5MgFEkpk", "titulo": "Video title", "canal": "Channel name", "categoria": { "en": "Engineering", "pt": "Engenharia" }, "descricao": { "en": "Why watch it.", "pt": "Por que assistir." } }
+```
+
+Cada categoria nova vira uma aba com endereço próprio (`/videos/engineering/`, a partir do nome em inglês). A primeira aba, **All Videos**, mostra tudo.
 
 ### Adicionar um projeto
 

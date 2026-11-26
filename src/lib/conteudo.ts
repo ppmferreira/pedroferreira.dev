@@ -16,6 +16,10 @@ const visivel = (item: { rascunho?: boolean }) => mostrarRascunhos || !item.rasc
 
 const PASTA_BLOG = path.join(process.cwd(), 'content', 'blog');
 
+/** Transforma um texto em trecho de endereço: 'Ciência de Dados' → 'ciencia-de-dados' */
+const emEndereco = (texto: string) =>
+  texto.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 /** Dá um endereço a cada título de seção (##) e monta o índice do texto. */
 function indexar(html: string) {
   const indice: Post['indice'] = [];
@@ -28,7 +32,7 @@ function indexar(html: string) {
       .replace(/&lt;/g, '<')
       .replace(/&gt;/g, '>')
       .replace(/&amp;/g, '&');
-    const base = titulo.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'section';
+    const base = emEndereco(titulo) || 'section';
     let id = base;
     for (let n = 2; usados.has(id); n++) id = `${base}-${n}`;
     usados.add(id);
@@ -112,8 +116,16 @@ export function listarVideos(idioma: Idioma): Video[] {
     ...v,
     titulo: traduzir(v.titulo, idioma),
     categoria: traduzir(v.categoria, idioma),
+    // o endereço vem do nome em inglês, para a troca de idioma levar à mesma categoria
+    categoriaId: emEndereco(traduzir(v.categoria, 'en')),
     descricao: v.descricao === undefined ? undefined : traduzir(v.descricao, idioma),
   }));
+}
+
+/** As categorias que têm vídeo, na ordem em que aparecem no videos.json. */
+export function categoriasDeVideos(idioma: Idioma) {
+  const nomes = new Map(listarVideos(idioma).map((v) => [v.categoriaId, v.categoria]));
+  return [...nomes].map(([id, nome]) => ({ id, nome }));
 }
 
 /** O histórico acadêmico, ou null enquanto não houver o que publicar. */

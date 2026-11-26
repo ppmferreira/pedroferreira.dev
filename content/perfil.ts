@@ -27,12 +27,12 @@ const en: Perfil = {
   nomeCompleto: 'Pedro Paulo de Melo Ferreira',
   local: 'Recife, Brazil',
   resumoCurriculo:
-    'Software Engineer with experience building desktop applications, server monitoring systems, automated distribution tools, software for online gaming environments and AI-powered applications, freelancing on and off since 2016. Most recently a Regulatory Affairs and Quality Assurance Trainee at Plantus, applying Python and AI to regulatory information and process improvement in the pharmaceutical industry, with earlier experience in bioinformatics and clinical laboratory quality control. Former Chair of the Board and Vice President of Business at Cápsula Júnior, building the sales process from scratch and tripling closed projects, and Business Coordinator at RN Júnior, with 15+ partnerships and approximately 20% annual revenue growth. Holds a degree in Pharmaceutical Sciences from UFRN.',
+    'Software Engineer with experience building desktop applications, server monitoring systems, automated distribution tools, software for online gaming environments and AI-powered applications, freelancing on and off since 2016. Most recently at Plantus, as an intern and then a Regulatory Affairs and Quality Assurance Trainee, building internal solutions with applied AI, such as a CRM and process control, and using Python to organize regulatory information in the pharmaceutical industry. Earlier experience in bioinformatics and as Business Coordinator at RN Júnior, with 15+ partnerships and approximately 20% annual revenue growth. Holds a degree in Pharmaceutical Sciences from UFRN.',
   sobre: [
     'I\'m a Software Engineer with a degree in <strong>Pharmaceutical Sciences from UFRN</strong> and a background in business development. I build software products at the intersection of <strong>technology, science and business</strong>, combining software engineering, applied AI and data analytics.',
     'I started programming at 16 on a Minecraft server called <strong>YouCraft</strong>, and since 2016 I have freelanced on and off. My journey in technology includes developing software for online gaming environments, building desktop applications, server monitoring systems, automated distribution tools and data management solutions. More recently, I\'ve expanded my work into <strong>AI-powered applications, process automation and scientific computing</strong>.',
-    'Most recently, at <strong>Plantus</strong>, I applied Python and artificial intelligence to information management and process improvement within the pharmaceutical industry, connecting scientific knowledge with technology.',
-    'Previously, I held business leadership roles at <strong>Cápsula Júnior and RN Júnior</strong>, where I built commercial processes from scratch, tripled the number of projects closed, established <strong>15+ partnerships</strong> and contributed to approximately <strong>20% annual revenue growth</strong>.',
+    'Most recently, at <strong>Plantus</strong>, I used <strong>applied AI</strong> to build internal solutions, such as a CRM and the company’s own process control, and applied Python to information management and process improvement within the pharmaceutical industry, connecting scientific knowledge with technology.',
+    'Previously, I coordinated business and relationships at <strong>RN Júnior</strong>, where I established <strong>15+ partnerships</strong> and contributed to approximately <strong>20% annual revenue growth</strong>.',
   ],
   ferramentas: [
     { grupo: 'Languages', itens: [h('Java', DESDE.java), h('SQL', DESDE.sql), h('Python', DESDE.python)] },
@@ -60,24 +60,16 @@ const en: Perfil = {
     },
     {
       cargo: 'Sales and Regulatory Affairs Intern', empresa: 'Plantus', sobreEmpresa: 'Manufacturer of oils, extracts and sanitizing products.', periodo: 'Feb – Jul 2026', local: 'Natal, Brazil',
-      descricao: 'Consultative service to pharmacies, manufacturers and distributors, plus the documentation and follow-up routines behind regulatory compliance.',
+      descricao: 'Used technology, mainly applied AI, to build internal solutions for the company, alongside consultative service to pharmacies, manufacturers and distributors and regulatory compliance routines.',
       itens: [
+        'Built internal solutions with applied AI, designed around the company’s own routines.',
+        'Developed an in-house CRM to log and track requests, documentation status and pending tasks.',
+        'Created the company’s own process control system.',
         'Reviewed raw material documentation and inspection reports against ANVISA and SUVISA-RN requirements.',
-        'Rolled out the CRM and used it to track requests, documentation status and pending tasks.',
         'Helped structure the company’s portfolio and its regulatory demands.',
         'Organized and monitored regulatory documentation.',
       ],
-      tags: ['Consultative sales', 'CRM', 'Regulatory Affairs'],
-    },
-    {
-      cargo: 'Biochemistry and Quality Control Intern', empresa: 'DNA Center', sobreEmpresa: 'Clinical analysis laboratory.', periodo: 'Feb – Jul 2025', local: 'Natal, Brazil',
-      descricao: 'Biochemical analysis and quality control routines under RDC 302, Brazil’s clinical laboratory regulation.',
-      itens: [
-        'Performed biochemical analyses and supported routine laboratory activities.',
-        'Took part in quality control procedures that keep processes consistent and reliable.',
-        'Contributed to workflow improvements that made processes up to 15% faster and reduced rework.',
-      ],
-      tags: ['Quality control', 'RDC 302', 'Biochemistry'],
+      tags: ['Applied AI', 'Internal tools', 'CRM', 'Process control', 'Regulatory Affairs', 'Consultative sales'],
     },
     {
       cargo: 'Business and Relationship Coordinator', empresa: 'RN Júnior', periodo: 'Jan 2024 – Jan 2025', local: 'Natal, Brazil',
@@ -91,39 +83,17 @@ const en: Perfil = {
       tags: ['Business development', 'Partnerships', 'Data analysis'],
     },
     {
-      cargo: 'Chair of the Board', empresa: 'Cápsula Júnior', periodo: 'Jan – Dec 2024', local: 'Natal, Brazil',
-      descricao: 'Governance, strategic direction and knowledge continuity in an organization with constant student turnover.',
-      itens: [
-        'Advised the executive board on governance, operational efficiency and innovation.',
-        'Structured trainee onboarding and standardized internal workflows.',
-        'Prepared future leaders through succession planning and knowledge transfer.',
-      ],
-      tags: ['Governance', 'Leadership'],
-    },
-    {
       cargo: 'Research and Development Intern', empresa: 'DNA GTx Bioinformatics', periodo: 'Jun – Sep 2024', local: 'Natal, Brazil',
-      descricao: 'Supported bacterial and fungal bioanalysis projects for personalized medicine.',
+      descricao: 'Part of the innovation team, supporting bacterial and fungal bioanalysis projects for personalized medicine, with a focus on speeding up the processing and interpretation of genomic data.',
       itens: [
-        'Developed Python routines to handle, cross-reference and visualize large volumes of biological data.',
-        'Used MongoDB to store genomic information, improving retrieval and traceability.',
-        'Worked with researchers to turn biological data into insights for molecular diagnostics.',
+        'Developed Python routines to manipulate and cross-reference large volumes of biological data.',
+        'Built data visualizations to support the reading and interpretation of results.',
+        'Used MongoDB to store and manage genomic information, improving data retrieval and result traceability.',
+        'Collaborated with researchers to turn biological data into insights applicable to molecular diagnostics.',
+        'Delivered solutions that made diagnostic analysis easier and supported more accurate genetic assessments.',
+        'Connected my pharmaceutical education to bioinformatics, applying programming and data management to biological and diagnostic challenges.',
       ],
-      tags: ['Bioinformatics', 'Python', 'MongoDB'],
-    },
-    {
-      cargo: 'Vice President of Business', empresa: 'Cápsula Júnior', periodo: 'Jan – Dec 2023', local: 'Natal, Brazil',
-      descricao: 'Owned commercial and growth strategy: built the sales process from scratch, tripling closed projects with satisfaction above 90%.',
-      itens: [
-        'Structured the process from prospecting to post-sales, with sales playbooks and pipelines.',
-        'Trained and led the team around conversion rate, average ticket and customer acquisition cost.',
-        'Negotiated contracts and represented the organization at business events.',
-        'Introduced account management to improve retention, upselling and cross-selling.',
-      ],
-      tags: ['Sales process', 'Business development', 'Leadership'],
-    },
-    {
-      cargo: 'Trainee', empresa: 'Cápsula Júnior', periodo: 'Nov – Dec 2022', local: 'Natal, Brazil',
-      descricao: 'First structured contact with business operations and multidisciplinary teamwork, the starting point for the leadership roles that followed.',
+      tags: ['Bioinformatics', 'Genomics', 'Python', 'MongoDB', 'Molecular diagnostics', 'Personalized medicine'],
     },
   ],
   formacao: [
@@ -149,12 +119,12 @@ const pt: Perfil = {
   nomeCompleto: 'Pedro Paulo de Melo Ferreira',
   local: 'Recife, Brasil',
   resumoCurriculo:
-    'Engenheiro de Software com experiência no desenvolvimento de aplicações desktop, sistemas de monitoramento de servidores, ferramentas de distribuição automatizada, soluções para jogos online e aplicações de inteligência artificial, atuando como freelancer entre pausas e retomadas desde 2016. Mais recentemente foi Trainee de Assuntos Regulatórios e Garantia da Qualidade na Plantus, aplicando Python e IA à informação regulatória e à melhoria de processos na indústria farmacêutica, com experiência anterior em bioinformática e em controle de qualidade de laboratório clínico. Foi Presidente do Conselho e Vice-Presidente de Negócios na Cápsula Júnior, onde estruturou o processo comercial do zero e triplicou os projetos fechados, e Coordenador de Negócios na RN Júnior, com mais de 15 parcerias e cerca de 20% de crescimento no faturamento anual. Formado em Ciências Farmacêuticas pela UFRN.',
+    'Engenheiro de Software com experiência no desenvolvimento de aplicações desktop, sistemas de monitoramento de servidores, ferramentas de distribuição automatizada, soluções para jogos online e aplicações de inteligência artificial, atuando como freelancer entre pausas e retomadas desde 2016. Mais recentemente atuou na Plantus, como estagiário e depois Trainee de Assuntos Regulatórios e Garantia da Qualidade, desenvolvendo soluções internas com IA aplicada, como CRM e controle de processos, e usando Python para organizar a informação regulatória na indústria farmacêutica. Tem experiência anterior em bioinformática e como Coordenador de Negócios na RN Júnior, com mais de 15 parcerias e cerca de 20% de crescimento no faturamento anual. Formado em Ciências Farmacêuticas pela UFRN.',
   sobre: [
     'Sou Engenheiro de Software, formado em <strong>Ciências Farmacêuticas pela UFRN</strong>, com experiência em desenvolvimento de negócios. Construo produtos digitais na interseção entre <strong>tecnologia, ciência e negócios</strong>, combinando engenharia de software, inteligência artificial aplicada e análise de dados.',
     'Comecei a programar aos 16 anos em um servidor de Minecraft chamado <strong>YouCraft</strong> e, desde 2016, trabalho como freelancer entre pausas e retomadas. Minha trajetória na tecnologia inclui o desenvolvimento de soluções para jogos online, aplicações desktop, sistemas de monitoramento de servidores, ferramentas de distribuição automatizada e gerenciamento de dados. Mais recentemente, expandi minha atuação para <strong>aplicações de inteligência artificial, automação de processos e computação científica</strong>.',
-    'Mais recentemente, na <strong>Plantus</strong>, apliquei Python e inteligência artificial à gestão de informações e à melhoria de processos na indústria farmacêutica, conectando conhecimento científico e tecnologia.',
-    'Anteriormente, ocupei posições de liderança de negócios na <strong>Cápsula Júnior e RN Júnior</strong>, onde estruturei processos comerciais do zero, tripliquei o número de projetos fechados, estabeleci <strong>mais de 15 parcerias</strong> e contribuí para um crescimento anual de aproximadamente <strong>20% no faturamento</strong>.',
+    'Mais recentemente, na <strong>Plantus</strong>, usei <strong>IA aplicada</strong> para desenvolver soluções internas, como um CRM e o controle de processos nativo da empresa, e apliquei Python à gestão de informações e à melhoria de processos na indústria farmacêutica, conectando conhecimento científico e tecnologia.',
+    'Anteriormente, coordenei a área de negócios e relacionamento da <strong>RN Júnior</strong>, onde estabeleci <strong>mais de 15 parcerias</strong> e contribuí para um crescimento anual de aproximadamente <strong>20% no faturamento</strong>.',
   ],
   ferramentas: [
     { grupo: 'Linguagens', itens: [h('Java', DESDE.java), h('SQL', DESDE.sql), h('Python', DESDE.python)] },
@@ -182,24 +152,16 @@ const pt: Perfil = {
     },
     {
       cargo: 'Estagiário de Vendas e Assuntos Regulatórios', empresa: 'Plantus', sobreEmpresa: 'Indústria de óleos, extratos e saneantes.', periodo: 'Fev – Jul 2026', local: 'Natal, RN',
-      descricao: 'Atendimento consultivo a farmácias, indústrias e distribuidores, além das rotinas de documentação e acompanhamento que sustentam a conformidade regulatória.',
+      descricao: 'Usei tecnologia, principalmente IA aplicada, para desenvolver soluções internas na empresa, junto do atendimento consultivo a farmácias, indústrias e distribuidores e das rotinas de conformidade regulatória.',
       itens: [
+        'Desenvolvi soluções internas com IA aplicada, pensadas para a rotina da própria empresa.',
+        'Criei um CRM interno para registrar e acompanhar solicitações, situação de documentos e pendências.',
+        'Desenvolvi o sistema de controle de processos nativo da empresa.',
         'Revisei documentação de matérias-primas e relatórios de inspeção conforme exigências da ANVISA e da SUVISA-RN.',
-        'Implantei o CRM e o usei para acompanhar solicitações, situação de documentos e pendências.',
         'Ajudei a estruturar o portfólio da empresa e as demandas regulatórias ligadas a ele.',
         'Organizei e monitorei a documentação regulatória.',
       ],
-      tags: ['Venda consultiva', 'CRM', 'Assuntos Regulatórios'],
-    },
-    {
-      cargo: 'Estagiário de Bioquímica e Controle de Qualidade', empresa: 'DNA Center', sobreEmpresa: 'Laboratório de análises clínicas.', periodo: 'Fev – Jul 2025', local: 'Natal, RN',
-      descricao: 'Análises bioquímicas e rotinas de controle de qualidade sob a RDC 302.',
-      itens: [
-        'Realizei análises bioquímicas e apoiei as atividades de rotina do laboratório.',
-        'Participei de procedimentos de controle de qualidade que mantêm os processos consistentes e confiáveis.',
-        'Contribuí com melhorias de fluxo que deram até 15% de agilidade aos processos e reduziram o retrabalho.',
-      ],
-      tags: ['Controle de qualidade', 'RDC 302', 'Bioquímica'],
+      tags: ['IA aplicada', 'Soluções internas', 'CRM', 'Controle de processos', 'Assuntos Regulatórios', 'Venda consultiva'],
     },
     {
       cargo: 'Coordenador de Negócios e Relacionamento', empresa: 'RN Júnior', periodo: 'Jan 2024 – Jan 2025', local: 'Natal, RN',
@@ -213,39 +175,17 @@ const pt: Perfil = {
       tags: ['Desenvolvimento de negócios', 'Parcerias', 'Análise de dados'],
     },
     {
-      cargo: 'Presidente do Conselho', empresa: 'Cápsula Júnior', periodo: 'Jan – Dez 2024', local: 'Natal, RN',
-      descricao: 'Governança, direção estratégica e preservação do conhecimento em uma organização com rotatividade constante de estudantes.',
-      itens: [
-        'Assessorei a diretoria executiva em decisões de governança, eficiência operacional e inovação.',
-        'Estruturei a integração de novos trainees e padronizei fluxos internos.',
-        'Preparei novas lideranças com planejamento sucessório e transferência de conhecimento.',
-      ],
-      tags: ['Governança', 'Liderança'],
-    },
-    {
       cargo: 'Estagiário de Pesquisa e Desenvolvimento', empresa: 'DNA GTx Bioinformatics', periodo: 'Jun – Set 2024', local: 'Natal, RN',
-      descricao: 'Apoiei projetos de bioanálise de bactérias e fungos voltados à medicina personalizada.',
+      descricao: 'Integrei o time de inovação, apoiando projetos de bioanálise de bactérias e fungos voltados à medicina personalizada, com foco em acelerar o processamento e a interpretação de dados genômicos.',
       itens: [
-        'Desenvolvi rotinas em Python para manipular, cruzar e visualizar grandes volumes de dados biológicos.',
-        'Usei MongoDB para armazenar informações genômicas, melhorando a recuperação e a rastreabilidade.',
-        'Trabalhei com pesquisadores para transformar dados biológicos em informação útil ao diagnóstico molecular.',
+        'Desenvolvi rotinas em Python para manipular e cruzar grandes volumes de dados biológicos.',
+        'Criei visualizações de dados para apoiar a leitura e a interpretação dos resultados.',
+        'Usei MongoDB para armazenar e gerenciar informações genômicas, melhorando a recuperação dos dados e a rastreabilidade dos resultados.',
+        'Colaborei com pesquisadores para transformar dados biológicos em informação aplicável ao diagnóstico molecular.',
+        'Entreguei soluções que facilitaram a análise diagnóstica e deram mais precisão às avaliações genéticas.',
+        'Conectei a formação farmacêutica à bioinformática, aplicando programação e gestão de dados a desafios biológicos e diagnósticos.',
       ],
-      tags: ['Bioinformática', 'Python', 'MongoDB'],
-    },
-    {
-      cargo: 'Vice-Presidente de Negócios', empresa: 'Cápsula Júnior', periodo: 'Jan – Dez 2023', local: 'Natal, RN',
-      descricao: 'Responsável pela estratégia comercial e de crescimento: criei o processo comercial do zero, com projetos fechados triplicados e satisfação acima de 90%.',
-      itens: [
-        'Estruturei o processo da prospecção ao pós-venda, com playbooks e funis de venda.',
-        'Treinei e liderei o time com base em taxa de conversão, ticket médio e custo de aquisição de clientes.',
-        'Negociei contratos e representei a organização em eventos de negócios.',
-        'Introduzi gestão de contas para melhorar retenção, upsell e cross-sell.',
-      ],
-      tags: ['Processo comercial', 'Desenvolvimento de negócios', 'Liderança'],
-    },
-    {
-      cargo: 'Trainee', empresa: 'Cápsula Júnior', periodo: 'Nov – Dez 2022', local: 'Natal, RN',
-      descricao: 'Primeiro contato estruturado com a operação de um negócio e o trabalho em equipes multidisciplinares, ponto de partida para os cargos de liderança seguintes.',
+      tags: ['Bioinformática', 'Genômica', 'Python', 'MongoDB', 'Diagnóstico molecular', 'Medicina personalizada'],
     },
   ],
   formacao: [

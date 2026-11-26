@@ -1,17 +1,12 @@
 [
   {
-    "youtube": "",
-    "titulo": { "en": "Example video A", "pt": "Vídeo de exemplo A" },
-    "canal": "Channel name",
-    "categoria": { "en": "Pharmacy", "pt": "Farmácia" },
-    "descricao": { "en": "Why this video is worth watching.", "pt": "Por que vale assistir a este vídeo." },
-    "rascunho": true
-  },
-  {
-    "youtube": "",
-    "titulo": { "en": "Example video B", "pt": "Vídeo de exemplo B" },
-    "canal": "Channel name",
-    "categoria": { "en": "Data", "pt": "Dados" },
-    "rascunho": true
+    "youtube": "GPM5MgFEkpk",
+    "titulo": "How I use AI to learn engineering (anti brain rot studying)",
+    "canal": "Aleks Gornik",
+    "categoria": { "en": "Engineering", "pt": "Engenharia" },
+    "descricao": {
+      "en": "Using AI to learn hard engineering topics without switching your brain off: turning concepts into visuals, choosing what is worth reading, finding the 20% that gets you unstuck and the best resources.",
+      "pt": "Como usar IA para aprender temas difíceis de engenharia sem desligar o cérebro: transformar conceitos em visuais, escolher o que vale ler, achar os 20% que destravam e os melhores materiais."
+    }
   }
 ]

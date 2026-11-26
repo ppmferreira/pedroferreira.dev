@@ -37,6 +37,9 @@ export const Info = () => (
 export const Play = () => (
   <svg {...cheio}><path d="M8 5.5v13l11-6.5z" /></svg>
 );
+export const YouTube = () => (
+  <svg {...traco}><rect x="2.5" y="5" width="19" height="14" rx="4" /><path d="m10 9 5 3-5 3z" /></svg>
+);
 export const Limpar = () => (
   <svg {...traco}><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v4h-4" /></svg>
 );

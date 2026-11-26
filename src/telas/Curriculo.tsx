@@ -23,7 +23,7 @@ export default function Curriculo({ idioma }: { idioma: Idioma }) {
   return (
     <Faixa tema="dark" indice={0} className="cv">
       <div className="cv-area">
-        <div className="cv-barra"><BotaoPdf texto={t.baixar} /></div>
+        <div className="cv-barra"><BotaoPdf idioma={idioma} texto={t.baixar} /></div>
         <article className="folha">
           <header>
             <h1>{p.nomeCompleto}</h1>

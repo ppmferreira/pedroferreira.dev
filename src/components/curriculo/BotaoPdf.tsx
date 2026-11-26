@@ -1,12 +1,12 @@
-'use client';
-
 import { Baixar } from '../ui/Icones';
+import type { Idioma } from '@/lib/i18n';
+import pdfs from '@content/curriculo-pdf.json';
 
-/** O navegador gera o PDF: na janela de impressão, escolha "Salvar como PDF". */
-export default function BotaoPdf({ texto }: { texto: string }) {
+/** Baixa o PDF pronto do idioma da página. Ele é gerado por scripts/gerar-curriculo-pdf.mjs. */
+export default function BotaoPdf({ idioma, texto }: { idioma: Idioma; texto: string }) {
   return (
-    <button type="button" className="btn primary" onClick={() => window.print()}>
+    <a className="btn primary" href={pdfs[idioma].arquivo} download>
       <Baixar />{texto}
-    </button>
+    </a>
   );
 }

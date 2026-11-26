@@ -21,7 +21,7 @@
   /* sem o esquema claro, as margens da folha saem escuras no PDF */
   :root{color-scheme:light}
   html,body{background:#fff}
-  .top,.cv-barra,.cv canvas.scene{display:none!important}
+  .top,.cv-barra,.cv canvas.scene,nextjs-portal{display:none!important}
   main{padding:0}
   .band.cv{background:#fff}
   .cv-area{max-width:none;padding:0}

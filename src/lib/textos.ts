@@ -114,6 +114,7 @@ const en = {
     chamada: 'A curated list of videos I have learned from or enjoyed.',
     descricao: 'Videos recommended by Pedro Ferreira.',
     categorias: 'Video categories',
+    todos: 'All Videos',
     vazio: 'The list is still being put together. Check back soon.',
   },
   academico: {
@@ -296,6 +297,7 @@ const pt: typeof en = {
     chamada: 'Uma seleção de vídeos com os quais aprendi ou de que gostei.',
     descricao: 'Vídeos recomendados por Pedro Ferreira.',
     categorias: 'Categorias de vídeos',
+    todos: 'Todos os vídeos',
     vazio: 'A lista ainda está sendo montada. Volte em breve.',
   },
   academico: {
