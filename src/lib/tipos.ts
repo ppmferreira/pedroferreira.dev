@@ -48,8 +48,12 @@ export type Perfil = {
     /** tópicos; a partir do quarto ficam atrás de "Mostrar mais" */
     itens?: string[];
     tags?: string[];
+    /** mostra um link para a aba Projetos */
+    verProjetos?: boolean;
   }[];
   formacao: { curso: string; sigla: string; instituicao: string; periodo: string; tags?: string[] }[];
+  /** aparece no currículo quando houver ao menos uma */
+  certificacoes: string[];
   /** a seção só aparece quando houver ao menos um */
   premios: { vezes?: number; titulo: string; instituicao: string; descricao?: string; itens?: string[]; link?: string }[];
   /** aparece no currículo quando preenchido */

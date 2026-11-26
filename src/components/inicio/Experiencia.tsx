@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Calendario, Local } from '../ui/Icones';
 import type { Perfil } from '@/lib/tipos';
 
@@ -7,7 +8,9 @@ const Topicos = ({ itens }: { itens: string[] }) => (
   <ul className="topicos">{itens.map((x) => <li key={x}>{x}</li>)}</ul>
 );
 
-export default function Experiencia({ itens, mostrarMais }: { itens: Perfil['experiencia']; mostrarMais: string }) {
+type Props = { itens: Perfil['experiencia']; mostrarMais: string; projetos: { href: string; texto: string } };
+
+export default function Experiencia({ itens, mostrarMais, projetos }: Props) {
   return (
     <ol className="tl">
       {itens.map((e, i) => (
@@ -31,6 +34,7 @@ export default function Experiencia({ itens, mostrarMais }: { itens: Perfil['exp
             </details>
           )}
           {e.tags && <ul className="marcas">{e.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>}
+          {e.verProjetos && <Link className="btn" href={projetos.href}>{projetos.texto} →</Link>}
         </li>
       ))}
     </ol>

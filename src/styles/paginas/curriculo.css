@@ -4,7 +4,7 @@
 .folha{padding:clamp(22px,5vw,48px);background:#fff;color:#141414;font-size:14.5px;line-height:1.55}
 .folha header{text-align:center}
 .folha h1{margin:0 0 4px;font:700 28px/1.2 var(--sans);letter-spacing:-.01em;color:#0a0a0a}
-.folha .contatos a{color:#C2410C}
+.folha a{color:#C2410C}
 .folha section{margin-top:20px}
 .folha h2{padding-bottom:3px;margin-bottom:8px;border-bottom:1.5px solid #141414;font:700 14px/1.4 var(--sans);letter-spacing:.04em;text-transform:uppercase}
 .folha section p+p{margin-top:5px}
@@ -16,16 +16,23 @@
 .folha .empresa{color:#525252;font-style:italic}
 .folha ul{padding-left:18px;margin-top:5px}
 
-@page{margin:14mm}
+@page{margin:12mm}
 @media print{
+  /* sem o esquema claro, as margens da folha saem escuras no PDF */
+  :root{color-scheme:light}
   html,body{background:#fff}
   .top,.cv-barra,.cv canvas.scene{display:none!important}
   main{padding:0}
   .band.cv{background:#fff}
   .cv-area{max-width:none;padding:0}
-  .folha{padding:0;font-size:10.5pt}
-  .folha h3,.folha time,.folha h2{font-size:10.5pt}
-  .folha h1{font-size:18pt}
+  .folha{padding:0;font-size:9.8pt;line-height:1.38}
+  .folha h3,.folha time,.folha h2{font-size:9.8pt;line-height:1.35}
+  .folha h1{font-size:17pt}
+  .folha section{margin-top:11px}
+  .folha h2{margin-bottom:5px}
+  .folha section p+p{margin-top:2px}
+  .folha .cargo+.cargo{margin-top:8px}
+  .folha ul{margin-top:2px}
   .folha .cargo{break-inside:avoid}
   .folha h2{break-after:avoid}
 }

@@ -98,7 +98,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
         <div className="wrap">
           <section className="sec" id="experience">
             <Lateral titulo={t.experiencia} legenda={t.experienciaLegenda(experiencia.length)} />
-            <Experiencia itens={experiencia} mostrarMais={t.mostrarMais} />
+            <Experiencia itens={experiencia} mostrarMais={t.mostrarMais} projetos={{ href: caminho(idioma, '/projects/'), texto: t.verProjetos }} />
           </section>
         </div>
       </Faixa>

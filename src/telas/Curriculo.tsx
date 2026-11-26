@@ -1,6 +1,6 @@
 import BotaoPdf from '@/components/curriculo/BotaoPdf';
 import Faixa from '@/components/layout/Faixa';
-import type { Idioma } from '@/lib/i18n';
+import { caminho, Idioma } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 import { perfil } from '@content/perfil';
 
@@ -49,6 +49,9 @@ export default function Curriculo({ idioma }: { idioma: Idioma }) {
                 {e.sobreEmpresa && <p className="empresa">{e.sobreEmpresa}</p>}
                 <p>{e.descricao}</p>
                 {e.itens && <ul>{e.itens.map((x) => <li key={x}>{x}</li>)}</ul>}
+                {e.verProjetos && (
+                  <p>{t.projetos}: <a href={`https://pedroferreira.dev${caminho(idioma, '/projects/')}`}>pedroferreira.dev{caminho(idioma, '/projects/')}</a></p>
+                )}
               </div>
             ))}
           </Secao>
@@ -80,6 +83,12 @@ export default function Curriculo({ idioma }: { idioma: Idioma }) {
               <p key={g.grupo}><b>{g.grupo}:</b> {g.itens.map((i) => (typeof i === 'string' ? i : i.nome)).join(', ')}</p>
             ))}
           </Secao>
+
+          {p.certificacoes.length > 0 && (
+            <Secao titulo={t.certificacoes}>
+              <ul>{p.certificacoes.map((x) => <li key={x}>{x}</li>)}</ul>
+            </Secao>
+          )}
 
           {p.idiomas.length > 0 && (
             <Secao titulo={t.idiomas}>
