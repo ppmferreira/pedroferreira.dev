@@ -4,17 +4,17 @@ import { useEffect, useRef, useState } from 'react';
 import { useIdioma } from '../layout/ProvedorIdioma';
 import { Fechar, GitHub } from '../ui/Icones';
 import Arquitetura from './Arquitetura';
-import Explorador from './Explorador';
+import Desafios from './Desafios';
 import VisaoGeral from './VisaoGeral';
 import type { Projeto } from '@/lib/tipos';
 
-type IdAba = 'visao' | 'arquitetura' | 'pastas';
+type IdAba = 'visao' | 'desafios' | 'arquitetura';
 
 /** Para criar uma aba nova, acrescente um item aqui e o nome em src/lib/textos.ts. */
 const ABAS: { id: IdAba; montar: (p: Projeto) => React.ReactNode }[] = [
   { id: 'visao', montar: (p: Projeto) => <VisaoGeral projeto={p} /> },
+  { id: 'desafios', montar: (p: Projeto) => p.desafios && <Desafios itens={p.desafios} /> },
   { id: 'arquitetura', montar: (p: Projeto) => p.arquitetura && <Arquitetura arquitetura={p.arquitetura} /> },
-  { id: 'pastas', montar: (p: Projeto) => p.pastas && <Explorador pastas={p.pastas} /> },
 ];
 
 type Props = {
@@ -27,7 +27,7 @@ type Props = {
 function Conteudo({ projetos, indice, aoTrocar, aoFechar }: Omit<Props, 'aberto'> & { indice: number }) {
   const { t } = useIdioma();
   const p = projetos[indice];
-  const abas = ABAS.filter((a) => a.id === 'visao' || (a.id === 'arquitetura' ? p.arquitetura : p.pastas));
+  const abas = ABAS.filter((a) => a.id === 'visao' || p[a.id]);
   const [aba, setAba] = useState(0);
   const [copiado, setCopiado] = useState(false);
   const corpo = useRef<HTMLDivElement>(null);

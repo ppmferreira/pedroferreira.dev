@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useIdioma } from './ProvedorIdioma';
-import { caminho, IDIOMAS, rotaSemIdioma } from '@/lib/i18n';
+import TrocaIdioma from './TrocaIdioma';
+import { caminho, rotaSemIdioma } from '@/lib/i18n';
 
 /** Para criar um item no menu, acrescente uma linha aqui e o nome em src/lib/textos.ts. */
 const ITENS = [
@@ -47,14 +48,7 @@ export default function Menu() {
           );
         })}
       </div>
-      {/* leva à mesma página no outro idioma */}
-      <span className="langs" role="group" aria-label={t.idioma.rotulo}>
-        {IDIOMAS.map((l) => (
-          <Link key={l} href={caminho(l, atual)} hrefLang={l} aria-current={l === idioma ? 'true' : undefined}>
-            {l}
-          </Link>
-        ))}
-      </span>
+      <TrocaIdioma rota={atual} />
     </nav>
   );
 }

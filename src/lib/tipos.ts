@@ -22,8 +22,8 @@ export type Projeto = {
   sobre?: string;
   destaques?: Par[];
   arquitetura?: { trilhas: Trilha[]; notas?: Par[] };
-  /** Árvore em texto; o que vier depois de " # " vira comentário. */
-  pastas?: { nota?: string; arvore: string[] };
+  /** aba "Desafios e soluções"; sem itens, a aba não aparece */
+  desafios?: { desafio: string; solucao: string }[];
 };
 
 export type Perfil = {

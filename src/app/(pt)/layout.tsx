@@ -1,9 +1,8 @@
-import Documento from '@/components/layout/Documento';
 import { metadadosRaiz } from '@/lib/metadados';
 
-export { viewport } from '@/lib/metadados';
+// a descrição do site em português; o documento é o mesmo de src/app/layout.tsx
 export const metadata = metadadosRaiz('pt');
 
 export default function LayoutPt({ children }: { children: React.ReactNode }) {
-  return <Documento idioma="pt">{children}</Documento>;
+  return children;
 }

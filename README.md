@@ -23,7 +23,7 @@ Pare o `npm run dev` antes de compilar.
 
 ## Idiomas
 
-O inglês é o principal e fica na raiz (`/`, `/projects/`). O português fica em `/pt/` (`/pt/`, `/pt/projects/`). O botão EN | PT no menu leva à mesma página no outro idioma.
+O inglês é o principal e fica na raiz (`/`, `/projects/`). O português fica em `/pt/` (`/pt/`, `/pt/projects/`). A chave com as bandeiras, no canto direito do menu, leva à mesma página no outro idioma, sem recarregar.
 
 | O que mudar | Onde |
 | --- | --- |
@@ -88,6 +88,8 @@ Inclua um item em `content/filmes.json`. `titulo`, `generos` e `comentario` acei
 ```
 
 ### Adicionar um projeto
+
+A aba **Desafios** da janela vem do campo `desafios` (`{ "desafio": "...", "solucao": "..." }`); sem ele, a aba não aparece.
 
 Copie um arquivo de `content/projetos/`, troque o `id` e inclua-o na lista em `content/projetos/index.ts`.
 

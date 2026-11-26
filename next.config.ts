@@ -5,7 +5,9 @@ const config: NextConfig = {
   output: 'export',
   trailingSlash: true,
   images: { unoptimized: true },
-  // cada idioma tem o próprio layout raiz, então a página 404 é única (src/app/global-not-found.tsx)
+  // permite abrir o npm run dev pelo celular, na mesma rede (http://IP-do-computador:3002)
+  allowedDevOrigins: ['192.168.*.*'],
+  // página 404 única, sempre em inglês (src/app/global-not-found.tsx)
   experimental: { globalNotFound: true },
 };
 

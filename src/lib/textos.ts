@@ -10,7 +10,6 @@ const en = {
     rotulo: 'Main', abrir: 'Menu', inicio: 'Home', curriculo: 'Resume', blog: 'Blog', projetos: 'Projects',
     videos: 'Videos', filmes: 'Movies', academico: 'Academics', contato: 'Contact',
   },
-  idioma: { rotulo: 'Language' },
   inicio: {
     titulo: 'Home | Pedro Ferreira',
     selo: 'Open to work & Collabs',
@@ -33,8 +32,8 @@ const en = {
   projetos: {
     rotulo: 'Projects',
     titulo: 'What I have built',
-    chamada: 'From a digital health case study to the analysis of health inspection reports, with bioinformatics and AI automation along the way.',
-    descricao: 'Data, AI, digital health and bioinformatics projects by Pedro Ferreira.',
+    chamada: 'From a digital health case study to online systems and AI automation.',
+    descricao: 'Digital health, online systems and AI automation projects by Pedro Ferreira.',
     maisTitulo: 'There is more on GitHub.',
     mais: 'Tools, editors, bots and data utilities.',
     novaAba: ' (opens in a new tab)',
@@ -45,7 +44,8 @@ const en = {
   modal: {
     visao: 'Overview',
     arquitetura: 'Architecture',
-    pastas: 'Folders',
+    desafios: 'Challenges',
+    solucao: 'Solution',
     abas: 'Project details',
     verGitHub: 'View on GitHub',
     copiado: 'Link copied',
@@ -56,8 +56,6 @@ const en = {
     proximo: 'Next project',
     contagem: (i: number, n: number) => `${i} of ${n}`,
     dica: 'Click a block to see its role.',
-    expandir: 'Expand all',
-    recolher: 'Collapse all',
   },
   blog: {
     titulo: 'What I have been writing',
@@ -177,7 +175,6 @@ const pt: typeof en = {
     rotulo: 'Principal', abrir: 'Menu', inicio: 'Início', curriculo: 'Currículo', blog: 'Blog', projetos: 'Projetos',
     videos: 'Vídeos', filmes: 'Filmes', academico: 'Acadêmico', contato: 'Contato',
   },
-  idioma: { rotulo: 'Idioma' },
   inicio: {
     titulo: 'Início | Pedro Ferreira',
     selo: 'Aberto a trabalhos e colaborações',
@@ -200,8 +197,8 @@ const pt: typeof en = {
   projetos: {
     rotulo: 'Projetos',
     titulo: 'O que já construí',
-    chamada: 'De um estudo de caso em saúde digital à análise de inspeções sanitárias, passando por bioinformática e automação com IA.',
-    descricao: 'Projetos de dados, IA, saúde digital e bioinformática de Pedro Ferreira.',
+    chamada: 'De um estudo de caso em saúde digital a sistemas online e automação com IA.',
+    descricao: 'Projetos de saúde digital, sistemas online e automação com IA de Pedro Ferreira.',
     maisTitulo: 'Tem mais no GitHub.',
     mais: 'Ferramentas, editores, bots e utilitários de dados.',
     novaAba: ' (abre em nova aba)',
@@ -212,7 +209,8 @@ const pt: typeof en = {
   modal: {
     visao: 'Visão geral',
     arquitetura: 'Arquitetura',
-    pastas: 'Pastas',
+    desafios: 'Desafios',
+    solucao: 'Solução',
     abas: 'Detalhes do projeto',
     verGitHub: 'Ver no GitHub',
     copiado: 'Link copiado',
@@ -223,8 +221,6 @@ const pt: typeof en = {
     proximo: 'Próximo projeto',
     contagem: (i, n) => `${i} de ${n}`,
     dica: 'Clique em um bloco para ver o papel dele.',
-    expandir: 'Expandir tudo',
-    recolher: 'Recolher tudo',
   },
   blog: {
     titulo: 'O que ando escrevendo',

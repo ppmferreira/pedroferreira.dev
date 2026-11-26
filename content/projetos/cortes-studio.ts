@@ -53,6 +53,20 @@ const en: Projeto = {
       "Real results guide the next choices."
     ]
   ],
+  "desafios": [
+    {
+      "desafio": "A single GPU and a single AI account",
+      "solucao": "The local API runs one job at a time."
+    },
+    {
+      "desafio": "Not losing work on restart",
+      "solucao": "State is kept in files, with no database, so restarting does not erase what was saved."
+    },
+    {
+      "desafio": "Processing without the server",
+      "solucao": "The cortes.py pipeline is standalone and also runs on its own."
+    }
+  ],
   "arquitetura": {
     "trilhas": [
       {
@@ -104,33 +118,6 @@ const en: Projeto = {
           ]
         ]
       }
-    ],
-    "notas": [
-      [
-        "One job at a time",
-        "The GPU and the AI account are single resources."
-      ],
-      [
-        "State in files",
-        "No database; restarting does not erase what was saved."
-      ]
-    ]
-  },
-  "pastas": {
-    "arvore": [
-      "cortes-studio/",
-      "├── servidor.py # API and queue",
-      "├── cortes.py # pipeline",
-      "├── frontend/src/",
-      "│   ├── pages/ # dashboard and editor",
-      "│   ├── components/",
-      "│   ├── ui/",
-      "│   ├── lib/",
-      "│   └── styles/",
-      "├── docs/ # architecture and API",
-      "├── instalar.bat",
-      "├── iniciar.bat",
-      "└── requirements.txt"
     ]
   }
 };
@@ -187,6 +174,20 @@ const pt: Projeto = {
       "Os resultados reais orientam as próximas escolhas."
     ]
   ],
+  "desafios": [
+    {
+      "desafio": "Uma só GPU e uma só conta de IA",
+      "solucao": "A API local executa um trabalho por vez."
+    },
+    {
+      "desafio": "Não perder o trabalho ao reiniciar",
+      "solucao": "O estado fica em arquivos, sem banco de dados, e reiniciar não apaga o que foi salvo."
+    },
+    {
+      "desafio": "Processar sem o servidor",
+      "solucao": "O pipeline cortes.py é independente e também roda sozinho."
+    }
+  ],
   "arquitetura": {
     "trilhas": [
       {
@@ -238,33 +239,6 @@ const pt: Projeto = {
           ]
         ]
       }
-    ],
-    "notas": [
-      [
-        "Um trabalho por vez",
-        "A GPU e a conta de IA são recursos únicos."
-      ],
-      [
-        "Estado em arquivos",
-        "Sem banco de dados; reiniciar não apaga o que já foi salvo."
-      ]
-    ]
-  },
-  "pastas": {
-    "arvore": [
-      "cortes-studio/",
-      "├── servidor.py # API e fila",
-      "├── cortes.py # pipeline",
-      "├── frontend/src/",
-      "│   ├── pages/ # painel e editor",
-      "│   ├── components/",
-      "│   ├── ui/",
-      "│   ├── lib/",
-      "│   └── styles/",
-      "├── docs/ # arquitetura e API",
-      "├── instalar.bat",
-      "├── iniciar.bat",
-      "└── requirements.txt"
     ]
   }
 };

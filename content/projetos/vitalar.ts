@@ -33,6 +33,16 @@ const en: Projeto = {
       "Incomplete study prototype."
     ]
   ],
+  "desafios": [
+    {
+      "desafio": "Developing without depending on the database",
+      "solucao": "A local JSON alternative simulates the database with files during development."
+    },
+    {
+      "desafio": "Restricting access to the system",
+      "solucao": "The patient and user routes of the FastAPI service use JWT authentication."
+    }
+  ],
   "arquitetura": {
     "trilhas": [
       {
@@ -65,26 +75,6 @@ const en: Projeto = {
           ]
         ]
       }
-    ]
-  },
-  "pastas": {
-    "arvore": [
-      "vital-air/",
-      "├── app/",
-      "│   ├── core/ # security and database",
-      "│   ├── models/ # patient, doctor, user",
-      "│   ├── routes/ # API routes",
-      "│   ├── schemas/",
-      "│   ├── services/",
-      "│   ├── repositories/",
-      "│   ├── use_cases/",
-      "│   ├── templates/ # HTML pages",
-      "│   ├── static/",
-      "│   └── main.py # FastAPI application",
-      "├── data/mongodb/ # local test data",
-      "├── tests/",
-      "├── docs/",
-      "└── requirements.txt"
     ]
   }
 };
@@ -121,6 +111,16 @@ const pt: Projeto = {
       "Protótipo de estudo, incompleto."
     ]
   ],
+  "desafios": [
+    {
+      "desafio": "Desenvolver sem depender do banco",
+      "solucao": "Uma alternativa em JSON local simula o banco em arquivos durante o desenvolvimento."
+    },
+    {
+      "desafio": "Restringir o acesso ao sistema",
+      "solucao": "As rotas de pacientes e usuários da API em FastAPI usam autenticação JWT."
+    }
+  ],
   "arquitetura": {
     "trilhas": [
       {
@@ -153,26 +153,6 @@ const pt: Projeto = {
           ]
         ]
       }
-    ]
-  },
-  "pastas": {
-    "arvore": [
-      "vital-air/",
-      "├── app/",
-      "│   ├── core/ # segurança e banco",
-      "│   ├── models/ # paciente, médico, usuário",
-      "│   ├── routes/ # rotas da API",
-      "│   ├── schemas/",
-      "│   ├── services/",
-      "│   ├── repositories/",
-      "│   ├── use_cases/",
-      "│   ├── templates/ # páginas HTML",
-      "│   ├── static/",
-      "│   └── main.py # aplicação FastAPI",
-      "├── data/mongodb/ # dados locais de teste",
-      "├── tests/",
-      "├── docs/",
-      "└── requirements.txt"
     ]
   }
 };

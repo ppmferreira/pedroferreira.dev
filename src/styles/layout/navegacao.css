@@ -1,12 +1,15 @@
 /* Menu do topo. */
-.top{position:fixed;inset:0 0 auto 0;height:50px;z-index:20;display:flex;justify-content:center;align-items:center;gap:clamp(18px,3vw,40px);background:rgba(10,10,10,.85);backdrop-filter:blur(10px);border-bottom:1px solid #262626;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.top{position:fixed;inset:0 0 auto 0;height:50px;z-index:20;display:flex;justify-content:center;align-items:center;gap:clamp(18px,3vw,40px);background:rgba(10,10,10,.96);border-bottom:1px solid #262626;font:500 13px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .top .itens{display:flex;align-items:center;gap:clamp(16px,2.6vw,34px)}
 .top a{color:#8a8a8a;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:color .15s}
 .top a:hover{color:#fff}
 .top a[aria-current=page]{color:#fff;border-color:var(--or)}
-.top .langs{display:flex;gap:2px;padding:2px;border:1px solid #2a2a2a}
-.top .langs a{padding:4px 6px;border:0;font-size:11px}
-.top .langs a[aria-current=true]{background:var(--or);color:var(--black)}
+/* chave de idioma, no canto direito: o marcador laranja fica sob a bandeira do idioma atual */
+.top .troca{position:absolute;right:20px;top:9px;box-sizing:border-box;width:66px;height:30px;display:flex;justify-content:space-between;align-items:center;padding:0 6px;border:1px solid #3a3a3a;border-radius:15px;transition:border-color .15s}
+.top .troca:hover{border-color:var(--or)}
+.top .troca i{position:absolute;left:2px;top:2px;width:30px;height:24px;border-radius:12px;background:var(--or);transition:transform .2s}
+.top .troca[data-marcado=pt] i{transform:translateX(30px)}
+.top .troca svg{position:relative;width:20px;height:20px;border-radius:50%}
 .menu-botao{display:none}
 main{padding-top:50px}
 

@@ -7,6 +7,9 @@ import { ponteiro } from './ponteiro';
 type Corpo = { x: number; y: number; bx: number; by: number; px: number; py: number; z: number };
 type Desenho = Corpo & { tipo: Tipo; mol: Molecula; rot: number; vr: number; semente: number };
 
+/** Quantos tons diferentes as ligações entre partículas podem ter. */
+const TONS = 5;
+
 const rgba = (rgb: string, a: number) => `rgba(${rgb},${Math.max(0, Math.min(1, a)).toFixed(3)})`;
 
 export type Cena = {
@@ -67,6 +70,8 @@ export function criarCena(faixa: HTMLElement, canvas: HTMLCanvasElement, indice:
       if (p.y < -20 || p.y > H + 20) p.y = ((((p.y + 20) % (H + 40)) + (H + 40)) % (H + 40)) - 20;
     }
     c.lineWidth = 0.8;
+    // as ligações são juntadas em poucos tons e desenhadas de uma vez, o que é bem mais leve
+    const tons = Array.from({ length: TONS }, () => new Path2D());
     for (let i = 0; i < pontos.length; i++) {
       const p = pontos[i];
       for (let j = i + 1; j < pontos.length; j++) {
@@ -74,8 +79,10 @@ export function criarCena(faixa: HTMLElement, canvas: HTMLCanvasElement, indice:
         if (dx > L || dx < -L || dy > L || dy < -L) continue;
         const d = Math.hypot(dx, dy);
         if (d < L) {
-          c.strokeStyle = rgba(T.base, (1 - d / L) * cfg.forcaLinha * calma((p.x + q.x) / 2));
-          segmento(c, p.x, p.y, q.x, q.y);
+          const forca = (1 - d / L) * calma((p.x + q.x) / 2);
+          const tom = tons[Math.min(TONS - 1, Math.floor(forca * TONS))];
+          tom.moveTo(p.x, p.y);
+          tom.lineTo(q.x, q.y);
         }
       }
       let perto = 0;
@@ -90,6 +97,10 @@ export function criarCena(faixa: HTMLElement, canvas: HTMLCanvasElement, indice:
       c.fillStyle = rgba(perto > 0.15 ? T.destaque : T.base, cfg.forcaPonto * (0.5 + p.z * 0.5) * calma(p.x) + perto * 0.4);
       ponto(c, p.x, p.y, 0.8 + p.z + perto * 0.8);
     }
+    tons.forEach((tom, i) => {
+      c.strokeStyle = rgba(T.base, ((i + 0.5) / TONS) * cfg.forcaLinha);
+      c.stroke(tom);
+    });
   }
 
   function figuras(mx: number, my: number, agora: number, dt: number) {
@@ -138,7 +149,7 @@ export function criarCena(faixa: HTMLElement, canvas: HTMLCanvasElement, indice:
       if (!w || !h || (w === W && h === H)) return;
       W = w;
       H = h;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       canvas.width = W * dpr;
       canvas.height = H * dpr;
       povoar();

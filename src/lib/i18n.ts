@@ -18,6 +18,8 @@ export function caminho(idioma: Idioma, rota: string) {
   return idioma === PADRAO ? rota : `/${idioma}${rota}`;
 }
 
+export const idiomaDoEndereco = (endereco: string): Idioma => (/^\/pt(\/|$)/.test(endereco) ? 'pt' : PADRAO);
+
 /** Tira o prefixo do idioma: '/pt/contact/' → '/contact/' */
 export function rotaSemIdioma(endereco: string) {
   return endereco.replace(/^\/pt(?=\/|$)/, '') || '/';

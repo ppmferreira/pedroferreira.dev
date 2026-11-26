@@ -40,3 +40,10 @@ export const Play = () => (
 export const Limpar = () => (
   <svg {...traco}><path d="M20 12a8 8 0 1 1-2.4-5.7" /><path d="M20 4v4h-4" /></svg>
 );
+// bandeiras simplificadas, para aparecerem recortadas em círculo (o Windows não desenha as em emoji)
+export const BandeiraEUA = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#fff" d="M0 0h20v20H0z" /><path stroke="#b22234" strokeWidth="2.3" d="M0 1.5h20M0 6h20M0 10.5h20M0 15h20M0 19.5h20" /><path fill="#3c3b6e" d="M0 0h11v10H0z" /></svg>
+);
+export const BandeiraBrasil = () => (
+  <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="#009c3b" d="M0 0h20v20H0z" /><path fill="#ffdf00" d="m10 3 8 7-8 7-8-7z" /><circle fill="#002776" cx="10" cy="10" r="3.6" /></svg>
+);

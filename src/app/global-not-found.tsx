@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import CabecalhoPagina from '@/components/layout/CabecalhoPagina';
 import Documento from '@/components/layout/Documento';
+import { classesFontes } from '@/components/layout/recursos';
 import { caminho, IDIOMAS, LOCALE } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: `${textos.en.erro.rotulo} | Pedro Fer
 export default function NaoEncontrada() {
   const t = textos.en.erro;
   return (
-    <Documento idioma="en">
+    <Documento fontes={classesFontes} idiomaFixo="en">
       <CabecalhoPagina rotulo={t.rotulo} titulo={t.titulo}>
         {t.texto}
       </CabecalhoPagina>

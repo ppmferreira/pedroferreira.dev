@@ -6,13 +6,18 @@ let quadroId = 0;
 let antes = 0;
 let rolagemAnterior = 0;
 
+/** Intervalo mínimo entre quadros (ms): cerca de 30 por segundo, em qualquer monitor. */
+const INTERVALO = 31;
+
 function quadro(agora: number) {
-  const dt = Math.min(2, (agora - antes) / 16.67 || 1);
+  quadroId = requestAnimationFrame(quadro);
+  // com uma janela aberta por cima, o fundo fica parado
+  if (agora - antes < INTERVALO || document.querySelector('dialog[open]')) return;
+  const dt = Math.min(3, (agora - antes) / 16.67 || 1);
   antes = agora;
   const y = window.scrollY, rolagem = y - rolagemAnterior;
   rolagemAnterior = y;
   cenas.forEach((s) => s.visivel && s.desenhar(agora, dt, rolagem));
-  quadroId = requestAnimationFrame(quadro);
 }
 
 function clique(e: PointerEvent) {

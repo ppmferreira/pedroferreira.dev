@@ -39,10 +39,6 @@ const en: Projeto = {
   ],
   "destaques": [
     [
-      "Payments",
-      "Stripe and Mercado Pago, with verified webhook signatures, idempotent crediting so nothing is delivered twice, and automatic blocking on chargebacks."
-    ],
-    [
       "Security",
       "JWT, bcrypt password hashing, rate limiting, CSRF protection, captcha and headers such as CSP and HSTS."
     ],
@@ -51,17 +47,31 @@ const en: Projeto = {
       "FastAPI service with more than 100 endpoints and asynchronous PostgreSQL access."
     ],
     [
-      "C# launcher",
-      "Parallel downloads that resume where they stopped, SHA256 comparison against the server and a check before launching the game to block tampered files."
-    ],
-    [
-      "Internal tools",
-      "A visual editor in Python (PySide6) for the game data files, with a backup on every save, and a C# update publisher that uploads over SSH and keeps an audit log."
-    ],
-    [
       "Infrastructure",
       "KVM 8 VPS with 32 GB of RAM at Hostinger; I handle package updates, deployment and maintenance."
     ]
+  ],
+  "desafios": [
+    {
+      "desafio": "Delivering each purchase only once",
+      "solucao": "Stripe and Mercado Pago webhook signatures are verified, and crediting is idempotent, so nothing is delivered twice."
+    },
+    {
+      "desafio": "Handling chargebacks",
+      "solucao": "The system blocks automatically when a chargeback happens."
+    },
+    {
+      "desafio": "Updating the game without downloading everything again",
+      "solucao": "The C# launcher compares SHA256 hashes with the server, downloads what changed in parallel and resumes interrupted downloads."
+    },
+    {
+      "desafio": "Keeping tampered files out",
+      "solucao": "The launcher checks the files before opening the game and blocks altered ones."
+    },
+    {
+      "desafio": "Changing game data safely",
+      "solucao": "A visual editor in Python (PySide6) backs up on every save, and a C# publisher uploads updates over SSH and keeps an audit log."
+    }
   ],
   "arquitetura": {
     "trilhas": [
@@ -136,33 +146,6 @@ const en: Projeto = {
         "VPS at Hostinger, maintained by me."
       ]
     ]
-  },
-  "pastas": {
-    "nota": "Simplified structure with adapted names. The code is private.",
-    "arvore": [
-      "platform/",
-      "├── site/src/",
-      "│   ├── pages/ # admin, player, portal",
-      "│   ├── components/",
-      "│   ├── context/ # session and cart",
-      "│   └── services/ # API calls",
-      "├── api/app/",
-      "│   ├── api/ # HTTP routes",
-      "│   ├── core/ # business rules",
-      "│   ├── repositories/ # database access",
-      "│   ├── middleware/",
-      "│   ├── security/",
-      "│   └── schemas/",
-      "├── launcher/ # C#",
-      "│   ├── Views/",
-      "│   ├── Services/",
-      "│   └── Models/",
-      "├── publisher/ # C#",
-      "└── data-editor/ # Python",
-      "    ├── core/",
-      "    ├── ui/",
-      "    └── tests/"
-    ]
   }
 };
 
@@ -204,10 +187,6 @@ const pt: Projeto = {
   ],
   "destaques": [
     [
-      "Pagamentos",
-      "Stripe e Mercado Pago, com assinatura dos webhooks verificada, crédito idempotente para não entregar duas vezes e bloqueio automático em caso de chargeback."
-    ],
-    [
       "Segurança",
       "JWT, senhas com bcrypt, limite de requisições, proteção CSRF, captcha e cabeçalhos como CSP e HSTS."
     ],
@@ -216,17 +195,31 @@ const pt: Projeto = {
       "API em FastAPI com mais de 100 endpoints e PostgreSQL acessado de forma assíncrona."
     ],
     [
-      "Launcher em C#",
-      "Downloads paralelos que retomam de onde pararam, comparação por SHA256 com o servidor e checagem antes de abrir o jogo para barrar arquivos adulterados."
-    ],
-    [
-      "Ferramentas internas",
-      "Editor visual em Python (PySide6) para os arquivos de dados do jogo, com backup a cada gravação, e um publicador de atualizações em C# com envio por SSH e registro de auditoria."
-    ],
-    [
       "Infraestrutura",
       "VPS KVM 8 com 32 GB de RAM na Hostinger, com atualização de pacotes, deploy e manutenção por minha conta."
     ]
+  ],
+  "desafios": [
+    {
+      "desafio": "Entregar cada compra uma única vez",
+      "solucao": "A assinatura dos webhooks do Stripe e do Mercado Pago é verificada e o crédito é idempotente, para não entregar duas vezes."
+    },
+    {
+      "desafio": "Lidar com chargebacks",
+      "solucao": "O sistema bloqueia automaticamente quando há um chargeback."
+    },
+    {
+      "desafio": "Atualizar o jogo sem baixar tudo de novo",
+      "solucao": "O launcher em C# compara o SHA256 com o servidor, baixa em paralelo o que mudou e retoma downloads interrompidos."
+    },
+    {
+      "desafio": "Barrar arquivos adulterados",
+      "solucao": "O launcher confere os arquivos antes de abrir o jogo e barra os que foram alterados."
+    },
+    {
+      "desafio": "Alterar dados do jogo com segurança",
+      "solucao": "Um editor visual em Python (PySide6) faz backup a cada gravação, e um publicador em C# envia as atualizações por SSH com registro de auditoria."
+    }
   ],
   "arquitetura": {
     "trilhas": [
@@ -300,33 +293,6 @@ const pt: Projeto = {
         "Hospedagem",
         "VPS na Hostinger, mantida por mim."
       ]
-    ]
-  },
-  "pastas": {
-    "nota": "Estrutura simplificada, com nomes adaptados. O código é privado.",
-    "arvore": [
-      "plataforma/",
-      "├── site/src/",
-      "│   ├── pages/ # admin, jogador, portal",
-      "│   ├── components/",
-      "│   ├── context/ # sessão e carrinho",
-      "│   └── services/ # chamadas à API",
-      "├── api/app/",
-      "│   ├── api/ # rotas HTTP",
-      "│   ├── core/ # regras de negócio",
-      "│   ├── repositories/ # acesso ao banco",
-      "│   ├── middleware/",
-      "│   ├── security/",
-      "│   └── schemas/",
-      "├── launcher/ # C#",
-      "│   ├── Views/",
-      "│   ├── Services/",
-      "│   └── Models/",
-      "├── publicador/ # C#",
-      "└── editor-dados/ # Python",
-      "    ├── core/",
-      "    ├── ui/",
-      "    └── tests/"
     ]
   }
 };

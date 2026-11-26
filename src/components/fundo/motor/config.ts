@@ -1,6 +1,6 @@
 /** Ajustes de quantidade, força e cores do fundo. É aqui que se calibra o efeito. */
 export const CONFIG = {
-  maxParticulas: 220,
+  maxParticulas: 130,
   areaPorDesenho: 85000, // área (px²) por molécula/gráfico: menor = mais
   maxDesenhos: 10,
   alcance: 190, // alcance do cursor
