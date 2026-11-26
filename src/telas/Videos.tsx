@@ -57,5 +57,5 @@ export default function Videos({ idioma, categoria }: { idioma: Idioma; categori
   const mostrados = categoria ? videos.filter((v) => v.categoriaId === categoria) : videos;
   if (categoria && !mostrados.length && categoria !== SEM_CATEGORIAS) notFound();
 
-  return <GaleriaVideos idioma={idioma} videos={mostrados} />;
+  return <GaleriaVideos videos={mostrados} />;
 }

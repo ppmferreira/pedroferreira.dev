@@ -19,8 +19,26 @@
 .canal svg{flex:none;width:18px;height:18px}
 .galeria .vazio{text-align:center}
 
+/* Janela do player: a largura também respeita a altura da tela, para o vídeo caber inteiro. */
+html:has(.modal-video[open]){overflow:hidden}
+.modal-video{width:min(1120px,calc(100vw - 24px),calc((100dvh - 112px) * 16 / 9 + 48px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid #262626;background:#0a0a0a;color:#fff;color-scheme:dark}
+.modal-video[open]{animation:modalIn .25s ease}
+.modal-video::backdrop{background:rgba(0,0,0,.88)}
+.modal-video .caixa{display:flex;flex-direction:column;gap:8px;padding:10px 24px 24px}
+.modal-video .fechar{display:grid;place-items:center;align-self:flex-end;width:32px;height:32px;margin-right:-8px;padding:0;border:1px solid transparent;background:none;color:var(--dim,#8a8a8a);cursor:pointer}
+.modal-video .fechar:hover{color:#fff;border-color:var(--or)}
+.modal-video .fechar svg{width:16px;height:16px}
+.player{position:relative;aspect-ratio:16/9;background:#000}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0}
+.player iframe.pronto{opacity:1}
+.girando{position:absolute;inset:0;width:32px;height:32px;margin:auto;border:2px solid rgba(255,255,255,.2);border-top-color:var(--or);border-radius:50%;animation:girar .8s linear infinite}
+@keyframes girar{to{transform:rotate(360deg)}}
+
 @media(max-width:900px){.galeria li{flex-basis:calc((100% - 20px)/2)}}
 @media(max-width:600px){
   .galeria li{flex-basis:100%}
   .abas{gap:8px;margin-bottom:28px}
+  .modal-video{width:calc(100vw - 16px)}
+  .modal-video .caixa{padding:6px 10px 10px}
+  .modal-video .fechar{margin-right:-4px}
 }

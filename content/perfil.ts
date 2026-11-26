@@ -83,7 +83,7 @@ const en: Perfil = {
       tags: ['Business development', 'Partnerships', 'Data analysis'],
     },
     {
-      cargo: 'Research and Development Intern', empresa: 'DNA GTx Bioinformatics', periodo: 'Jun – Sep 2024', local: 'Natal, Brazil',
+      cargo: 'Software Research and Development Internship', empresa: 'DNA GTx Bioinformatics', periodo: 'Jun – Sep 2024', local: 'Natal, Brazil',
       descricao: 'Part of the innovation team, supporting bacterial and fungal bioanalysis projects for personalized medicine, with a focus on speeding up the processing and interpretation of genomic data.',
       itens: [
         'Developed Python routines to manipulate and cross-reference large volumes of biological data.',
@@ -105,7 +105,6 @@ const en: Perfil = {
     'Data Analysis and Visualization with Python',
     'Working in Agile Teams',
     'Certificate of Participation, VI Vitrine da Inovação (2026)',
-    '5 Steps to Becoming a Successful Pharmaceutical Sales Representative',
   ],
   premios: [],
   idiomas: [
@@ -175,7 +174,7 @@ const pt: Perfil = {
       tags: ['Desenvolvimento de negócios', 'Parcerias', 'Análise de dados'],
     },
     {
-      cargo: 'Estagiário de Pesquisa e Desenvolvimento', empresa: 'DNA GTx Bioinformatics', periodo: 'Jun – Set 2024', local: 'Natal, RN',
+      cargo: 'Estágio em Pesquisa e Desenvolvimento de Software', empresa: 'DNA GTx Bioinformatics', periodo: 'Jun – Set 2024', local: 'Natal, RN',
       descricao: 'Integrei o time de inovação, apoiando projetos de bioanálise de bactérias e fungos voltados à medicina personalizada, com foco em acelerar o processamento e a interpretação de dados genômicos.',
       itens: [
         'Desenvolvi rotinas em Python para manipular e cruzar grandes volumes de dados biológicos.',
@@ -197,7 +196,6 @@ const pt: Perfil = {
     'Data Analysis and Visualization with Python',
     'Trabalhando em Equipes Ágeis',
     'Certificado de Participação, VI Vitrine da Inovação (2026)',
-    '5 Passos para se tornar um propagandista de sucesso',
   ],
   premios: [],
   idiomas: [

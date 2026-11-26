@@ -110,11 +110,12 @@ const en = {
   },
   videos: {
     rotulo: 'Videos',
-    titulo: 'What is worth watching',
-    chamada: 'A curated list of videos I have learned from or enjoyed.',
+    titulo: 'What I’ve Been Watching',
+    chamada: 'A curated list of YouTube videos I’ve learned from or enjoyed. I hope you find them useful too.',
     descricao: 'Videos recommended by Pedro Ferreira.',
     categorias: 'Video categories',
     todos: 'All Videos',
+    carregando: 'Loading video',
     vazio: 'The list is still being put together. Check back soon.',
   },
   academico: {
@@ -293,11 +294,12 @@ const pt: typeof en = {
   },
   videos: {
     rotulo: 'Vídeos',
-    titulo: 'O que vale o play',
-    chamada: 'Uma seleção de vídeos com os quais aprendi ou de que gostei.',
+    titulo: 'O que ando assistindo',
+    chamada: 'Uma seleção de vídeos do YouTube com os quais aprendi ou de que gostei. Espero que sejam úteis para você também.',
     descricao: 'Vídeos recomendados por Pedro Ferreira.',
     categorias: 'Categorias de vídeos',
     todos: 'Todos os vídeos',
+    carregando: 'Carregando o vídeo',
     vazio: 'A lista ainda está sendo montada. Volte em breve.',
   },
   academico: {
