@@ -26,8 +26,7 @@ export const VARIANTES: Variante[] = [
 /** Cores fixas por tipo de faixa. */
 export const TEMAS = {
   dark: { base: '255,255,255', destaque: '255,106,19' },
-  light: { base: '10,10,10', destaque: '234,88,12' },
-  accent: { base: '10,10,10', destaque: '255,255,255' },
+  gray: { base: '255,255,255', destaque: '255,106,19' },
 };
 
 export type Tema = keyof typeof TEMAS;

@@ -7,28 +7,27 @@ import { Idioma, LOCALE, traduzir } from '@/lib/i18n';
 import { textos } from '@/lib/textos';
 import type { Disciplina } from '@/lib/tipos';
 
-function Semestre({ idioma, numero, disciplinas }: { idioma: Idioma; numero: number; disciplinas: Disciplina[] }) {
+type PropsSemestre = { idioma: Idioma; indice: number; titulo: string; periodo?: string; disciplinas: Disciplina[] };
+
+function Semestre({ idioma, indice, titulo, periodo, disciplinas }: PropsSemestre) {
   const t = textos[idioma].academico;
-  const feitas = disciplinas.filter((d) => d.nota !== undefined);
-  const horas = (lista: Disciplina[]) => lista.reduce((soma, d) => soma + d.horas, 0);
-  const formatar = (n: number) => n.toLocaleString(LOCALE[idioma], { maximumFractionDigits: 1 });
-  // média simples das disciplinas concluídas
-  const media = feitas.length ? formatar(feitas.reduce((soma, d) => soma + (d.nota ?? 0), 0) / feitas.length) : '-';
+  const horas = disciplinas.reduce((soma, d) => soma + d.horas, 0);
 
   return (
     <section className="semestre">
-      <h2>{t.semestre(numero)}</h2>
+      <h2>{titulo}{periodo && <small>{periodo}</small>}</h2>
       <div className="tabela">
         <table>
           <thead>
-            <tr><th scope="col">{t.nome}</th><th scope="col">{t.horas}</th><th scope="col">{t.modalidade}</th><th scope="col">{t.nota}</th></tr>
+            <tr><th scope="col">{t.nome}</th><th scope="col">{t.horas}</th><th scope="col">{t.situacao}</th></tr>
           </thead>
           <tbody>
             {disciplinas.map((d, i) => {
               const nome = traduzir(d.nome, idioma);
-              const id = `ementa-${numero}-${i}`;
+              const id = `ementa-${indice}-${i}`;
+              const situacao = d.situacao ?? 'aprovado';
               return (
-                <tr key={nome} className={d.nota === undefined ? 'pendente' : undefined}>
+                <tr key={nome}>
                   <th scope="row">
                     {nome}
                     {d.ementa && (
@@ -39,8 +38,7 @@ function Semestre({ idioma, numero, disciplinas }: { idioma: Idioma; numero: num
                     )}
                   </th>
                   <td>{d.horas}</td>
-                  <td>{t[d.modalidade]}</td>
-                  <td>{d.nota === undefined ? '-' : formatar(d.nota)}</td>
+                  <td><span className={`situacao ${situacao}`}>{t[situacao]}</span></td>
                 </tr>
               );
             })}
@@ -48,8 +46,8 @@ function Semestre({ idioma, numero, disciplinas }: { idioma: Idioma; numero: num
         </table>
       </div>
       <dl>
-        <div><dt>{t.horas}</dt><dd>{horas(feitas)}/{horas(disciplinas)}</dd></div>
-        <div><dt>{t.media}</dt><dd>{media}{feitas.length > 0 && '/10'}</dd></div>
+        <div><dt>{t.horas}</dt><dd>{horas.toLocaleString(LOCALE[idioma])}</dd></div>
+        <div><dt>{t.disciplinas}</dt><dd>{disciplinas.length}</dd></div>
       </dl>
     </section>
   );
@@ -63,7 +61,7 @@ export default function Academico({ idioma }: { idioma: Idioma }) {
       <CabecalhoPagina rotulo={t.rotulo} titulo={t.titulo}>
         {t.chamada}
       </CabecalhoPagina>
-      <Faixa tema="light" indice={1}>
+      <Faixa tema="gray" indice={1}>
         <div className="wrap largo">
           {!dados ? (
             <p className="vazio">{t.vazio}</p>
@@ -72,7 +70,9 @@ export default function Academico({ idioma }: { idioma: Idioma }) {
               {dados.rascunho && <p className="aviso"><span className="rascunho">{t.rascunho}</span></p>}
               <Progresso inicio={dados.inicio} fim={dados.fim} compilado={new Date().toISOString()} />
               <div className="semestres">
-                {dados.semestres.map((s, i) => <Semestre key={i} idioma={idioma} numero={i + 1} disciplinas={s} />)}
+                {dados.semestres.map((s, i) => (
+                  <Semestre key={i} idioma={idioma} indice={i} titulo={s.periodo ? t.semestre(i + 1) : t.aproveitamentos} {...s} />
+                ))}
               </div>
             </div>
           )}

@@ -12,7 +12,7 @@ export default function Videos({ idioma }: { idioma: Idioma }) {
       <CabecalhoPagina rotulo={t.rotulo} titulo={t.titulo}>
         {t.chamada}
       </CabecalhoPagina>
-      <Faixa tema="light" indice={1}>
+      <Faixa tema="gray" indice={1}>
         <div className="wrap">
           <GaleriaVideos videos={listarVideos(idioma)} />
         </div>

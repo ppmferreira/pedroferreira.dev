@@ -12,7 +12,7 @@ export type Projeto = {
   titulo: string;
   categoria: string;
   periodo?: string;
-  janela: { arquivo: string; destaque: string; legenda: string };
+  janela: { destaque: string; legenda: string };
   /** captura de tela em public/ (ex.: '/img/projetos/x.png'); sem ela aparece o quadro ilustrativo */
   imagem?: string;
   tags: string[];
@@ -57,21 +57,20 @@ export type Perfil = {
 export type Disciplina = {
   nome: Texto;
   horas: number;
-  modalidade: 'presencial' | 'hibrida' | 'remota';
-  /** sem nota = ainda não concluída */
-  nota?: number;
+  /** 'aprovado' quando não informado; 'dispensado' para aproveitamento */
+  situacao?: 'aprovado' | 'dispensado';
   /** aparece no ícone de informação */
   ementa?: Texto;
 };
 
 export type Academico = {
-  /** com true, a página só mostra as notas no `npm run dev` */
+  /** com true, a página só mostra as disciplinas no `npm run dev` */
   rascunho: boolean;
   /** 'AAAA-MM' */
   inicio: string;
   fim: string;
-  /** cada lista é um semestre, na ordem */
-  semestres: Disciplina[][];
+  /** um item por período letivo, na ordem; sem `periodo` é o quadro de aproveitamentos */
+  semestres: { periodo?: string; disciplinas: Disciplina[] }[];
 };
 
 /** No videos.json, textos aceitam um valor único ou { "en": "...", "pt": "..." } */

@@ -6,7 +6,6 @@ const en: Projeto = {
   "titulo": "VitalAr",
   "categoria": "Digital health · Case study",
   "janela": {
-    "arquivo": "vitalar",
     "destaque": "Startup NE",
     "legenda": "case study"
   },
@@ -84,7 +83,6 @@ const pt: Projeto = {
   "titulo": "VitalAr",
   "categoria": "Saúde digital · Estudo de caso",
   "janela": {
-    "arquivo": "vitalar",
     "destaque": "Startup NE",
     "legenda": "estudo de caso"
   },

@@ -37,8 +37,8 @@ export default function ListaProjetos({ projetos }: { projetos: Projeto[] }) {
 
   return (
     <>
-      {projetos.map((p, i) => (
-        <CardProjeto key={p.id} projeto={p} indice={i} aoAbrir={() => abrir(p.id)} />
+      {projetos.map((p) => (
+        <CardProjeto key={p.id} projeto={p} aoAbrir={() => abrir(p.id)} />
       ))}
       <ModalProjeto projetos={projetos} aberto={aberto} aoTrocar={abrir} aoFechar={fechar} />
     </>

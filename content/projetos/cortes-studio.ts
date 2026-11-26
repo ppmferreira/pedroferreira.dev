@@ -6,7 +6,6 @@ const en: Projeto = {
   "titulo": "Cortes Studio",
   "categoria": "AI · Automation",
   "janela": {
-    "arquivo": "cortes-studio",
     "destaque": "Cortes Studio",
     "legenda": "long videos into clips"
   },
@@ -127,7 +126,6 @@ const pt: Projeto = {
   "titulo": "Cortes Studio",
   "categoria": "IA · Automação",
   "janela": {
-    "arquivo": "cortes-studio",
     "destaque": "Cortes Studio",
     "legenda": "vídeos longos em cortes"
   },

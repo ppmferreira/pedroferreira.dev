@@ -33,7 +33,7 @@ export default function Post({ idioma, slug }: { idioma: Idioma; slug: string })
       <CabecalhoPagina rotulo="Blog" titulo={post?.titulo ?? t.emBreve}>
         {post ? dataPorExtenso(post.data, idioma) : t.nenhum}
       </CabecalhoPagina>
-      <Faixa tema="light" indice={1}>
+      <Faixa tema="gray" indice={1}>
         <div className="wrap">
           {post && (
             <div className={post.indice.length ? 'leitura com-indice' : 'leitura'}>

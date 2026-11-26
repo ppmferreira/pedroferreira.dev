@@ -1,12 +1,12 @@
 /* Vídeos: abas por categoria e cartões. */
 .galeria{padding-block:40px 64px}
 .abas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:28px}
-.abas button{padding:10px 16px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--mute);font:600 13px/1 var(--sans);cursor:pointer}
+.abas button{padding:10px 16px;border:1px solid var(--line);border-radius:2px;background:var(--cartao);color:var(--mute);font:600 13px/1 var(--sans);cursor:pointer}
 .abas button:hover{border-color:var(--or);color:var(--ink)}
 .abas button[aria-pressed=true]{background:rgba(255,106,19,.14);border-color:var(--or);color:var(--acc)}
 .galeria ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .galeria li{display:flex}
-.galeria li>*{display:flex;flex-direction:column;width:100%;border:1px solid var(--line);background:#fff;text-decoration:none;transition:border-color .15s,transform .15s}
+.galeria li>*{display:flex;flex-direction:column;width:100%;border:1px solid var(--line);background:var(--cartao);text-decoration:none;transition:border-color .15s,transform .15s}
 .galeria li>a:hover{border-color:var(--or);transform:translateY(-3px)}
 .miniatura{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(255,106,19,.5),transparent 65%),#0f0f0f;color:#fff}
 .miniatura img{width:100%;height:100%;object-fit:cover}

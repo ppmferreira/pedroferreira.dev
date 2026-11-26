@@ -10,7 +10,7 @@ type Props = {
   destaque?: boolean;
 };
 
-/** Seção de largura total (preta, branca ou laranja) com o próprio fundo animado. */
+/** Seção de largura total (preta ou cinza-escura) com o próprio fundo animado. */
 export default function Faixa({ tema, indice, children, className = '', destaque }: Props) {
   return (
     <div className={`band ${tema} ${className}`.trim()} data-scene={destaque ? 'hero' : undefined}>

@@ -1,4 +1,4 @@
-/* Acadêmico: andamento do curso e uma tabela por semestre. */
+/* Acadêmico: andamento do curso e uma tabela por período. */
 .academico{padding-block:40px 64px}
 .academico .aviso{margin-bottom:18px;text-align:center}
 .academico .aviso .rascunho{margin:0}
@@ -7,22 +7,24 @@
 .progresso [role=progressbar]{height:12px;margin-block:10px;background:rgba(255,106,19,.18)}
 .progresso i{display:block;height:100%;background:var(--or)}
 .semestres{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:18px;margin-top:32px}
-.semestre{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:#fff}
-.semestre h2{padding:22px 20px 10px;font:700 21px/1.3 var(--sans)}
+.semestre{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);background:var(--cartao)}
+.semestre h2{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:22px 20px 10px;font:700 21px/1.3 var(--sans)}
+.semestre h2 small{font:500 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim)}
 .tabela{flex:1;padding:0 20px 24px}
 .semestre table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}
 .semestre th,.semestre td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .semestre thead th{font-weight:700}
 .semestre tbody th{font-weight:500}
 .semestre td{white-space:nowrap}
-.semestre tbody tr:hover{background:#f6f6f6}
-.semestre tr.pendente{color:var(--dim)}
+.semestre tbody tr:hover{background:#2c2c2c}
+.situacao{display:inline-block;padding:2px 8px;background:rgba(255,106,19,.14);color:#FF8A47;font-weight:600;font-size:12px}
+.situacao.dispensado{background:#333;color:var(--mute)}
 .ementa{position:relative;display:inline-block;margin-left:6px;vertical-align:middle}
 .ementa button{display:grid;place-items:center;padding:2px;border:0;background:none;color:var(--dim);cursor:help}
 .ementa button svg{width:14px;height:14px}
-.ementa [role=tooltip]{position:absolute;bottom:calc(100% + 6px);left:50%;z-index:5;width:min(260px,60vw);transform:translateX(-50%);padding:10px 12px;background:#161616;color:#fff;font:400 12.5px/1.5 var(--sans);visibility:hidden;opacity:0;transition:opacity .15s}
+.ementa [role=tooltip]{position:absolute;bottom:calc(100% + 6px);left:50%;z-index:5;width:min(260px,60vw);transform:translateX(-50%);padding:10px 12px;border:1px solid var(--borda);background:var(--campo);color:#fff;font:400 12.5px/1.5 var(--sans);visibility:hidden;opacity:0;transition:opacity .15s}
 .ementa:hover [role=tooltip],.ementa:focus-within [role=tooltip]{visibility:visible;opacity:1}
-.semestre dl{display:grid;grid-template-columns:1fr 1fr;padding-block:18px;background:#f5f5f5;text-align:center}
+.semestre dl{display:grid;grid-template-columns:1fr 1fr;padding-block:18px;border-top:1px solid var(--line);background:#1f1f1f;text-align:center}
 .semestre dl div+div{border-left:1px solid var(--line)}
 .semestre dt{font:700 17px/1.3 var(--sans);color:var(--acc)}
 .semestre dd{margin-top:4px;font-weight:600}

@@ -24,7 +24,7 @@ export default function Progresso({ inicio, fim, compilado }: { inicio: string; 
 
   return (
     <div className="progresso">
-      <p><span>{nome(de)}</span><b>{nome(agora)}</b><span>{nome(ate)}</span></p>
+      <p><span>{nome(de)}</span>{parte < 1 && <b>{nome(agora)}</b>}<span>{nome(ate)}</span></p>
       <div role="progressbar" aria-label={t.academico.progresso} aria-valuemin={0} aria-valuemax={100} aria-valuenow={porcento}>
         <i style={{ width: `${parte * 100}%` }} />
       </div>

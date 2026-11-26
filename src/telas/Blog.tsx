@@ -13,7 +13,7 @@ export default function Blog({ idioma }: { idioma: Idioma }) {
       <CabecalhoPagina rotulo="Blog" titulo={t.titulo}>
         {t.chamada}
       </CabecalhoPagina>
-      <Faixa tema="light" indice={1}>
+      <Faixa tema="gray" indice={1}>
         <div className="wrap">
           {posts.length === 0 ? (
             <p className="vazio">{t.vazio}</p>

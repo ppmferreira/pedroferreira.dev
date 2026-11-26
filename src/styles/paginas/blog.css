@@ -3,7 +3,7 @@
 .rascunho{display:inline-block;margin-left:10px;padding:2px 8px;border:1px dashed var(--acc);color:var(--acc);font:600 11px/1.6 var(--mono);letter-spacing:.06em;text-transform:uppercase;vertical-align:middle}
 .posts{list-style:none;padding:48px 0 64px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
 .posts li{display:flex}
-.posts a{display:flex;flex-direction:column;width:100%;border:1px solid var(--line);background:#fff;text-decoration:none;transition:border-color .15s,transform .15s}
+.posts a{display:flex;flex-direction:column;width:100%;border:1px solid var(--line);background:var(--cartao);text-decoration:none;transition:border-color .15s,transform .15s}
 .posts a:hover{border-color:var(--or);transform:translateY(-3px)}
 .posts .capa{display:grid;place-items:center;aspect-ratio:16/9;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(255,106,19,.5),transparent 65%),#0f0f0f}
 .posts .capa img{width:100%;height:100%;object-fit:cover}
@@ -22,7 +22,7 @@
 .indice-post b{display:block;margin-bottom:10px;font:700 16px/1.3 var(--sans)}
 .indice-post ul{list-style:none;padding:0;display:grid;gap:9px}
 .indice-post a{color:var(--mute);text-decoration:none}.indice-post a:hover{color:var(--acc)}
-.texto{color:#2e2e2e;font-size:18px;line-height:1.75}
+.texto{color:#d4d4d4;font-size:18px;line-height:1.75}
 .texto>*+*{margin-top:1.1em}
 .texto h2{margin-top:2em;font:700 27px/1.25 var(--sans);letter-spacing:-.02em;color:var(--ink)}
 .texto h3{margin-top:1.6em;font:700 21px/1.3 var(--sans);color:var(--ink)}
@@ -30,8 +30,8 @@
 .texto li::marker{color:var(--acc)}
 .texto a{color:var(--acc);text-underline-offset:3px}
 .texto blockquote{padding-left:18px;border-left:3px solid var(--or);color:var(--mute);font:italic 400 19px/1.7 var(--serif)}
-.texto code{padding:2px 6px;background:#f1f1f1;font:400 .85em var(--mono)}
-.texto pre{overflow:auto;padding:18px 20px;background:#0f0f0f;color:#eee}
+.texto code{padding:2px 6px;background:#2c2c2c;font:400 .85em var(--mono)}
+.texto pre{overflow:auto;padding:18px 20px;border:1px solid var(--line);background:var(--campo);color:#eee}
 .texto pre code{padding:0;background:none}
 .texto img{height:auto}
 .voltar{padding-block:48px 64px}

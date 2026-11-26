@@ -3,23 +3,23 @@
 .canais{display:grid;gap:12px}
 .selo{display:flex;align-items:center;gap:9px;padding:9px 12px;border:1px solid var(--line);font:600 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
 .selo i{width:8px;height:8px;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.2)}
-.cartao{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--ink);transition:border-color .15s}
+.cartao{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:center;padding:14px;border:1px solid var(--line);background:var(--cartao);text-decoration:none;color:var(--ink);transition:border-color .15s}
 a.cartao:hover{border-color:var(--or)}
 .cartao .ic{display:grid;place-items:center;width:44px;height:44px;background:#0a0a0a;color:var(--or)}
 .cartao .ic svg{width:20px;height:20px}
 .cartao small{display:block;font:500 11.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
 .cartao strong{display:block;overflow-wrap:anywhere;font:600 16px/1.4 var(--sans)}
 .redes{list-style:none;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
-.redes a{display:grid;place-items:center;height:56px;border:1px solid var(--line);background:#fff;color:var(--ink);transition:border-color .15s,color .15s}
+.redes a{display:grid;place-items:center;height:56px;border:1px solid var(--line);background:var(--cartao);color:var(--ink);transition:border-color .15s,color .15s}
 .redes a:hover{border-color:var(--or);color:var(--acc)}
 .redes svg{width:20px;height:20px}
 .recado{padding-top:12px;border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--mute)}
 .copyrow{display:flex;flex-direction:column;align-items:center;gap:8px}
 .live{min-height:1.4em;color:var(--acc);font:500 13px/1.4 var(--mono)}
-.formulario{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;border:1px solid var(--line);background:#fff}
+.formulario{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;border:1px solid var(--line);background:var(--cartao)}
 .formulario .inteiro{grid-column:1/-1}
 .formulario label>span{display:block;margin-bottom:6px;font:500 11.5px/1.4 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
-.formulario input,.formulario textarea{width:100%;padding:10px 12px;border:1px solid #cfcfcf;border-radius:2px;background:#fff;color:var(--ink);font:400 15px/1.5 var(--sans)}
+.formulario input,.formulario textarea{width:100%;padding:10px 12px;border:1px solid var(--borda);border-radius:2px;background:var(--campo);color:var(--ink);font:400 15px/1.5 var(--sans)}
 .formulario textarea{resize:vertical}
 .formulario .btn{justify-content:center;height:44px}
 .formulario>p{text-align:center;font-size:13px;color:var(--dim)}

@@ -65,7 +65,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
         </div>
       </Faixa>
 
-      <Faixa tema="light" indice={1}>
+      <Faixa tema="gray" indice={1}>
         <div className="wrap">
           <section className="sec" id="tools">
             <Lateral numero="01" titulo={t.ferramentas} legenda={t.ferramentasLegenda} />
@@ -98,7 +98,7 @@ export default function Inicio({ idioma }: { idioma: Idioma }) {
         </div>
       </Faixa>
 
-      <Faixa tema="light" indice={3}>
+      <Faixa tema="gray" indice={3}>
         <div className="wrap">
           <section className="sec" id="education">
             <Lateral numero="03" titulo={t.formacao} legenda={t.formacaoLegenda} />

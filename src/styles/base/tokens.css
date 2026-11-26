@@ -1,6 +1,9 @@
 /* Cores e fontes: mude aqui para trocar o visual do site inteiro. */
 :root{
-  --black:#0a0a0a;--white:#ffffff;--or:#FF6A13;--or-ink:#C2410C;
+  /* fundo principal, fundo secundário, cartões e campos de formulário */
+  --black:#0a0a0a;--cinza:#1a1a1a;--cartao:#232323;--campo:#121212;--borda:#3a3a3a;
+  --or:#FF6A13;
+  color-scheme:dark;
   --sans:var(--font-sans),system-ui,-apple-system,'Segoe UI',sans-serif;
   --serif:var(--font-serif),Georgia,serif;
   --mono:var(--font-mono),ui-monospace,Consolas,monospace;

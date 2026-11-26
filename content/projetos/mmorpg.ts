@@ -7,7 +7,6 @@ const en: Projeto = {
   "categoria": "Online store · Launcher · Infrastructure",
   "periodo": "Jan 2026 – Jul 2026",
   "janela": {
-    "arquivo": "mmorpg-online",
     "destaque": "~R$150K",
     "legenda": "processed in payments"
   },
@@ -155,7 +154,6 @@ const pt: Projeto = {
   "categoria": "Loja virtual · Launcher · Infraestrutura",
   "periodo": "Jan 2026 – Jul 2026",
   "janela": {
-    "arquivo": "mmorpg-online",
     "destaque": "~R$ 150 mil",
     "legenda": "transacionados em pagamentos"
   },

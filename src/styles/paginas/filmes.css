@@ -4,13 +4,13 @@
 .totais div{display:flex;flex-direction:column-reverse}
 .totais dt{font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
 .totais dd{font:800 28px/1.2 var(--sans)}
-.filtros{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;width:max-content;max-width:100%;margin-inline:auto;padding:18px;border:1px solid var(--line);background:#fafafa}
+.filtros{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:16px;width:max-content;max-width:100%;margin-inline:auto;padding:18px;border:1px solid var(--line);background:var(--cartao)}
 .filtros label,.filtros fieldset{width:170px;padding:0;border:0;min-width:0}
 .filtros label>span,.filtros legend{display:block;margin-bottom:6px;padding:0;font:500 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
-.filtros input[type=search],.filtros select{width:100%;height:38px;padding:0 10px;border:1px solid #cfcfcf;border-radius:2px;background:#fff;color:var(--ink);font:400 14px var(--sans)}
+.filtros input[type=search],.filtros select{width:100%;height:38px;padding:0 10px;border:1px solid var(--borda);border-radius:2px;background:var(--campo);color:var(--ink);font:400 14px var(--sans)}
 .filtros>.btn{margin-top:22px}
 .faixa-dupla{position:relative;height:18px;margin-top:2px}
-.faixa-dupla::before{content:"";position:absolute;inset:7px 0;background:linear-gradient(90deg,#ddd var(--de),var(--or) var(--de) var(--ate),#ddd var(--ate))}
+.faixa-dupla::before{content:"";position:absolute;inset:7px 0;background:linear-gradient(90deg,var(--borda) var(--de),var(--or) var(--de) var(--ate),var(--borda) var(--ate))}
 .faixa-dupla input{position:absolute;inset:0;width:100%;margin:0;background:none;appearance:none;pointer-events:none}
 .faixa-dupla input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid var(--or);border-radius:50%;background:#fff;pointer-events:auto;cursor:pointer}
 .faixa-dupla input::-moz-range-thumb{width:10px;height:10px;border:2px solid var(--or);border-radius:50%;background:#fff;pointer-events:auto;cursor:pointer}

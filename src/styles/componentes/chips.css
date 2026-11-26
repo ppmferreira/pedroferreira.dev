@@ -1,8 +1,6 @@
 /* Etiquetas de tecnologia e de período. */
 .chip{display:inline-block;padding:3px 10px;background:rgba(255,106,19,.14);border:1px solid rgba(255,106,19,.32);color:#FF8A47;font:600 12.5px/1.6 var(--sans);border-radius:2px;white-space:nowrap}
 
-.light .chip{background:#fff1e8;border-color:#ffcfb0;color:#B13C08}
-
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 
 .period{display:inline-block;margin-top:10px;padding:4px 10px;border:1px solid var(--acc);color:var(--acc);font:600 11.5px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase}
